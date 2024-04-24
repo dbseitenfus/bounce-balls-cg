@@ -22,6 +22,10 @@ public:
 
     float r, g, b, alpha;
 
+    void render() {
+        CV::color(r,g,b);
+    }
+
 private:
     /**
      * Construtor da classe Color.
@@ -42,6 +46,7 @@ private:
      * @param _alpha Valor de opacidade da cor.
      */
     Color(float _r, float _g, float _b, float _alpha) : r(_r), g(_g), b(_b), alpha(_alpha) {}
+
 };
 
 const Color Color::RED(1, 0, 0);
