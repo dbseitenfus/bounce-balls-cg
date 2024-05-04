@@ -1,6 +1,8 @@
 #ifndef HOMESCREEN_H_INCLUDED
 #define HOMESCREEN_H_INCLUDED
 
+#include "ButtonManager.h"
+
 class HomeScreen {
 
 private:
