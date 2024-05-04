@@ -13,6 +13,7 @@
 #include "Color.h"
 #include "Math.h"
 #include "Text.h"
+#include "Image.h"
 
 typedef void (*Func)();
 
@@ -48,6 +49,7 @@ public:
       : x1(_x1), y1(_y1), x2(_x2), y2(_y2), buttonColor(_buttonColor), selectable(_selectable), action(_action) {
      text = new Text(x1+5, y1+((y2-y1)/2), _label, _textColor);
      selected = false;
+     icon = nullptr;
   }
 
   /**
@@ -94,7 +96,7 @@ public:
   void render() {
       if(selectable && selected) renderFrame();
 
-      CV::color(buttonColor.r, buttonColor.g, buttonColor.b);
+      buttonColor.render();
       CV::rectFill(x1, y1, x2, y2);
 
       if(icon != nullptr) {
