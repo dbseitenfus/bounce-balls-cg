@@ -2,6 +2,7 @@
 #define HOMESCREEN_H_INCLUDED
 
 #include "ButtonManager.h"
+#include "ScreenManager.h"
 
 class HomeScreen {
 
@@ -16,16 +17,19 @@ public:
     }
 
     static void startButtonAction() {
-
+        ScreenManager::getInstance()->setScreen(ScreenManager::GAME_SCREEN);
     }
 
     void addButons() {
-        std::cout << "teste: " << width << ", " << height << std::endl;
         buttonManager->addButton(width/2-100, height/2-70-40, width/2+100, height/2-70+40, "Iniciar jogo", Color::GREEN, Color::WHITE, false, startButtonAction);
     }
 
     void render() {
         buttonManager->render();
+    }
+
+    void onMouseUpdated(int mx, int my, int state) {
+        buttonManager->onMouseUpdated(mx, my, state);
     }
 
 };
