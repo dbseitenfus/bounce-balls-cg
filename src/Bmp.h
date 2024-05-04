@@ -41,22 +41,18 @@ typedef struct {
 } INFOHEADER;
 
 
-class Bmp
-{
+class Bmp {
 private:
    int width, height, imagesize, bytesPerLine, bits;
    unsigned char *data;
-
-
-int rectX = 50;
-int rectY = 50;
-int rectWidth = 200;
-int rectHeight = 150;
+   float *normalizedData;
+  int rowPadding;
 
    HEADER     header;
    INFOHEADER info;
 
    void load(const char *fileName);
+   void preProcessData();
 
 public:
    Bmp(const char *fileName);
@@ -64,7 +60,8 @@ public:
    int    getWidth(void);
    int    getHeight(void);
    void   convertBGRtoRGB(void);
-   void render(void);
+   float* getProcessedData(void);
+   int getRowPadding(void);
 };
 
 #endif
