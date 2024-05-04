@@ -58,6 +58,7 @@ public:
     static void text(Vector2 pos, const char *t);  //varias funcoes ainda nao tem implementacao. Faca como exercicio
     static void text(Vector2 pos, int valor);      //varias funcoes ainda nao tem implementacao. Faca como exercicio
     static void text(Vector2 pos, float valor);    //varias funcoes ainda nao tem implementacao. Faca como exercicio
+    static void text(float x, float y, const char *t, int spacing);
 
     //coordenada de offset para desenho de objetos.
     static void translate(float x, float y);

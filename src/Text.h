@@ -20,6 +20,7 @@ public:
     int y;
     const char* text;
     Color color;
+    int spacing;
 
     /**
      *  Construtor da classe Text.
@@ -28,14 +29,18 @@ public:
      * @param _text Texto a ser renderizado.
      * @param _color Cor do texto.
      */
-    Text(int _x, int _y, const char* _text, Color _color) : x(_x), y(_y), text(_text), color(_color) {}
+    Text(int _x, int _y, const char* _text, Color _color, int _spacing) : x(_x), y(_y), text(_text), color(_color), spacing(_spacing) {}
+
+    Text(int _x, int _y, const char* _text, Color _color) : x(_x), y(_y), text(_text), color(_color) {
+        spacing = 10;
+    }
 
     /**
      * Renderiza o texto na tela.
      */
     void render() {
         color.render();
-        CV::text(x, y, text);
+        CV::text(x, y, text, spacing);
     }
 };
 
