@@ -9,8 +9,8 @@ private:
     ButtonManager *buttonManager;
 
 public:
-    int widht, height;
-    HomeScreen(int _width, int _height) : widht(_widht), height(_height) {
+    int width, height;
+    HomeScreen(int _width, int _height) : width(_width), height(_height) {
         buttonManager = new ButtonManager();
         addButons();
     }
@@ -20,7 +20,8 @@ public:
     }
 
     void addButons() {
-        buttonManager->addButton(widht/2, height/2-100, 100, 50, "Iniciar jogo", Color::GREEN, Color::WHITE, false, startButtonAction);
+        std::cout << "teste: " << width << ", " << height << std::endl;
+        buttonManager->addButton(width/2-100, height/2-70-40, width/2+100, height/2-70+40, "Iniciar jogo", Color::GREEN, Color::WHITE, false, startButtonAction);
     }
 
     void render() {
