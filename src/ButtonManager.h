@@ -54,8 +54,8 @@ public:
      * @param selectable Indica se o botão pode ser selecionado.
      * @param _action Função de ação associada ao botão.
      */
-    void addButton(int x, int y, int larg, int alt, char* text, Color buttonColor, Color textColor, bool selectable, Func _action) {
-        buttons.push_back(new Button(x, y, larg, alt, text, buttonColor, textColor, selectable, _action));
+    void addButton(int x1, int y1, int x2, int y2, char* text, Color buttonColor, Color textColor, bool selectable, Func _action) {
+        buttons.push_back(new Button(x1, y1, x2, y2, text, buttonColor, textColor, selectable, _action));
     }
 
     /**
@@ -71,8 +71,8 @@ public:
      * @param fileName Nome do arquivo de ícone do botão.
      * @param _action Função de ação associada ao botão.
      */
-    void addButton(int x, int y, int larg, int alt, char* text, Color buttonColor, Color textColor, bool selectable, const char *fileName, Func _action) {
-        buttons.push_back(new Button(x, y, larg, alt, text, buttonColor, textColor, selectable, fileName, _action));
+    void addButton(int x1, int y1, int x2, int y2, char* text, Color buttonColor, Color textColor, bool selectable, const char *fileName, Func _action) {
+        buttons.push_back(new Button(x1, y1, x2, y2, text, buttonColor, textColor, selectable, fileName, _action));
     }
 
     /**
