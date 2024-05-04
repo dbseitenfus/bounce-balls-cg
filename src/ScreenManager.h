@@ -5,7 +5,7 @@ class ScreenManager {
 
 public:
 
-    static cont int HOME_SCREEN = 0;
+    static const int HOME_SCREEN = 0;
     static const int GAME_SCREEN = 1;
 
     int currentScreen;
@@ -13,6 +13,7 @@ public:
     ScreenManager() {
         currentScreen = HOME_SCREEN;
     }
+
 
 };
 
