@@ -9,44 +9,35 @@
 
 #include "Bmp.h"
 #include <string.h>
+#include <iostream>
 
-Bmp::Bmp(const char *fileName)
-{
+Bmp::Bmp(const char *fileName) {
    width = height = 0;
    data = NULL;
-   if( fileName != NULL && strlen(fileName) > 0 )
-   {
+   if( fileName != NULL && strlen(fileName) > 0 ) {
       load(fileName);
-   }
-   else
-   {
+   } else {
       printf("Error: Invalid BMP filename");
    }
 }
 
-uchar* Bmp::getImage()
-{
+uchar* Bmp::getImage() {
   return data;
 }
 
-int Bmp::getWidth(void)
-{
+int Bmp::getWidth(void) {
   return width;
 }
 
-int Bmp::getHeight(void)
-{
+int Bmp::getHeight(void) {
   return height;
 }
 
-void Bmp::convertBGRtoRGB()
-{
+void Bmp::convertBGRtoRGB() {
   unsigned char tmp;
-  if( data != NULL )
-  {
+  if( data != NULL ) {
      for(int y=0; y<height; y++)
-     for(int x=0; x<width*3; x+=3)
-     {
+     for(int x=0; x<width*3; x+=3) {
         int pos = y*bytesPerLine + x;
         tmp = data[pos];
         data[pos] = data[pos+2];
@@ -56,11 +47,9 @@ void Bmp::convertBGRtoRGB()
 }
 
 
-void Bmp::load(const char *fileName)
-{
+void Bmp::load(const char *fileName) {
   FILE *fp = fopen(fileName, "rb");
-  if( fp == NULL )
-  {
+  if( fp == NULL ) {
      printf("\nErro ao abrir arquivo %s para leitura", fileName);
      return;
   }
@@ -94,42 +83,33 @@ void Bmp::load(const char *fileName)
   bytesPerLine =(3 * (width + 1) / 4) * 4;
   imagesize    = bytesPerLine*height;
   int delta    = bytesPerLine - (3 * width);
-
-  printf("\nImagem: %dx%d - Bits: %d", width, height, bits);
-  printf("\nbytesPerLine: %d", bytesPerLine);
-  printf("\nbytesPerLine: %d", width * 3);
-  printf("\ndelta: %d", delta);
-  printf("\nimagesize: %d %d", imagesize, info.imagesize);
+  rowPadding = (4 - (width * 3) % 4) % 4; // Calcula o preenchimento necessário para garantir múltiplos de 4 bytes por linha
 
   //realiza diversas verificacoes de erro e compatibilidade
-  if( header.type != 19778 )
-  {
+  if( header.type != 19778 ){
      printf("\nError: Arquivo BMP invalido");
      getchar();
      exit(0);
   }
 
-  if( width*height*3 != imagesize )
-  {
+  /*if( width*height*3 != imagesize ){
      printf("\nWarning: Arquivo BMP nao tem largura multipla de 4");
      getchar();
-  }
+  }*/
 
-  if( info.compression != 0 )
-  {
+  if( info.compression != 0 ) {
      printf("\nError: Formato BMP comprimido nao suportado");
      getchar();
      return;
   }
-  if( bits != 24 )
-  {
+
+  if( bits != 24 ) {
      printf("\nError: Formato BMP com %d bits/pixel nao suportado", bits);
      getchar();
      return;
   }
 
-  if( info.planes != 1 )
-  {
+  if( info.planes != 1 ) {
      printf("\nError: Numero de Planes nao suportado: %d", info.planes);
      getchar();
      return;
@@ -138,6 +118,38 @@ void Bmp::load(const char *fileName)
   data = new unsigned char[imagesize];
   fseek(fp, header.offset, SEEK_SET);
   fread(data, sizeof(unsigned char), imagesize, fp);
-
   fclose(fp);
+
+  preProcessData();
+}
+
+/**
+* Pré-processa os dados da bitmap, realizando a divisão por 255 para a canvas renderizar e evitar realizar esse cálculo a cada frame.
+*/
+void Bmp::preProcessData() {
+    convertBGRtoRGB();
+    normalizedData = new float[imagesize];
+    for(int i=0; i<imagesize; i++) {
+        normalizedData[i] = data[i]/255.0;
+    }
+}
+
+/**
+* Pré-processa os dados da bitmap, realizando a divisão por 255 para a canvas renderizar e evitar realizar esse cálculo a cada frame.
+* @return Ponteiro para o array com os dados normalizados.
+*/
+float* Bmp::getProcessedData() {
+    return normalizedData;
+}
+
+/**
+ * Retorna o preenchimento de linha (padding) da imagem BMP carregada.
+ *
+ * O preenchimento de linha refere-se ao número de bytes adicionais adicionados ao final de cada linha de dados de pixel
+ * para garantir que o comprimento de cada linha seja um múltiplo de 4 bytes.
+ *
+ * @return O valor do preenchimento de linha (padding) em bytes.
+ */
+int Bmp::getRowPadding() {
+    return rowPadding;
 }
