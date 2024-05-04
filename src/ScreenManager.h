@@ -2,20 +2,31 @@
 #define SCREENMANAGER_H_INCLUDED
 
 class ScreenManager {
-
-public:
-
-    static const int HOME_SCREEN = 0;
-    static const int GAME_SCREEN = 1;
-
-    int currentScreen;
+private:
+    static ScreenManager *screenManager;
 
     ScreenManager() {
         currentScreen = HOME_SCREEN;
     }
 
+public:
+    int currentScreen;
+    static const int HOME_SCREEN = 0;
+    static const int GAME_SCREEN = 1;
 
+    static ScreenManager* getInstance() {
+        if (screenManager == nullptr) {
+            screenManager = new ScreenManager();
+        }
+        return screenManager;
+    }
+
+    void setScreen(int screen) {
+        currentScreen = screen;
+    }
 };
 
+// Inicializando a variável estática screenManager
+ScreenManager* ScreenManager::screenManager = nullptr;
 
 #endif // SCREENMANAGER_H_INCLUDED
