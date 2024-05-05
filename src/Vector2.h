@@ -65,15 +65,15 @@ public:
        return x * v.y - y * v.x;
     }
 
-    static float distance(const Vector2& v1, const Vector2& v2) {
-        float dx = v2.x - v1.x;
-        float dy = v2.y - v1.y;
+    float distance(const Vector2& v) {
+        float dx = v.x - x;
+        float dy = v.y - y;
         return std::sqrt(dx * dx + dy * dy);
     }
 
-    static Vector2 direction(const Vector2& v1, const Vector2& v2) {
-        float dx = v2.x - v1.x;
-        float dy = v2.y - v1.y;
+    Vector2 direction(const Vector2& v) {
+        float dx = v.x - x;
+        float dy = v.y - y;
         float dist = std::sqrt(dx * dx + dy * dy);
         if (dist != 0) {
             return Vector2(dx / dist, dy / dist);
@@ -81,7 +81,7 @@ public:
         return Vector2(0, 0);
     }
 
-    static float angle(const Vector2& v1, const Vector2& v2) {
+    float angle(const Vector2& v1, const Vector2& v2) {
         float dx = v2.x - v1.x;
         float dy = v2.y - v1.y;
         return std::atan2(dy, dx);
@@ -91,6 +91,10 @@ public:
     Vector2 perpendicular() const {
         // Retorna um vetor perpendicular ao vetor atual
         return Vector2(-y, x);
+    }
+
+    float magnitude() const {
+        return std::sqrt(x * x + y * y);
     }
 
 
