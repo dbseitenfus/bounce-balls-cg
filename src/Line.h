@@ -1,136 +1,84 @@
-#ifndef __LINE___H__
-#define __LINE___H__
+#ifndef LINE_H_INCLUDED
+#define LINE_H_INCLUDED
 
-#include <GL/glut.h>
+#include <vector>
+#include "Collidable.h"
 
-#include "Vector.h"
-#include "Circle.h"
+class Line : public Collidable {
 
-class Line 
-{
 public:
-   Vector p, d; //position (p) and direction (d). Direction is a vector 
-                //with lenght equals line lenght in respect to the origin. 
+    Vector2 startPoint, finalPoint;
+    std::vector<Vector2> points;
+    Vector2 normal;
 
-   Line(Vector _p, Vector _d)
-   {
-      p = _p;
-      d = _d;
-   }   
-   
-   //calculo de intesercao entre linhas
-   //s e t representam as coordenadas parametricas do ponto de intersecao. 
-   bool intersects(Line &l, float &s, float &t)
-   {
-      //determinant - diz se o sistema eh LI ou LD
-      float Det = l.d.x*d.y - l.d.y*d.x;
-      Vector Diff( l.p - p );
+    Line(Vector2 _startPoint, Vector2 _finalPoint) : startPoint(_startPoint), finalPoint(_finalPoint) {
+        generatePoints();
+        calculateNormal();
+    }
 
-      //se determinante for zero, daria erro de vivisao por zero. 
-      //Ocorre quanto direcoes sao coincidentes, ou seja, linhas parelelas. 
-      //Neste caso s ou t seriam infinito
-      if (Det*Det > 0.001 * d.norm() * l.d.norm() )
-      {
-         double InvDet = 1.0/Det;
-         s = (l.d.x*Diff.y - l.d.y*Diff.x)*InvDet;
-         t = (d.x*Diff.y - d.y*Diff.x)*InvDet;
+    void generatePoints() {
+        points.push_back(startPoint);
 
-         if( t > 0 && t < 1 && s > 0 && s < 1 )
-            return true;
-      }
-      else //linhas paralelas
-      {
-         return false;
-      }
-      return false;
-   }
+        Vector2 direction = finalPoint - startPoint;
+        float lenght = direction.magnitude();
 
-  
-   /**
-    * Verifica se uma circunferencia centrada em c.p com diametro definido por c.r é interceptada por
-    * uma linha com ponto inicial em p e com o vetor modulo/direcao d. A equação retorna os pontos de 
-    * intersecao s e t. 
-    *
-    * verificacao de colisao segundo livro Mathematics for 3D Game Programming 
-    * and Computer Graphics - Por Eric Lengyel - Pagina 119 - 120
-    * Foi utilizado a substituicao da formula da reta sobre a da circunferencia
-    * o que gera uma equaçao de segundo grau, assim verifica-se se a mesma possui raizes
-    * Se possuir raizes a reta poderá estar tocando a circunferencia, porem precisamos
-    * determinar se os pontos de interseccao pertencem a reta
-    *
-    * Autor: Henrique Vicentini e Fernando Bevilacqua
-    */
-   bool intersects(Circle &circ, float &s, float &t)
-   {
-      float a, b, c, r2, delta;
-      // é subtraido o centro da circunferencia para centrarmos a circunferencia na origem
-      Vector centro(p.x - circ.p.x,  p.y - circ.p.y);
+        float incrementer = 5.0f;
+        direction.normalize();
 
-      // o raio ao quadrado da circunferencia
-      r2 = circ.r * circ.r;
-   
-      // a da quadrica
-      a = d.x*d.x + d.y*d.y;
-      // b da quadrica
-      b = 2*(centro.x*d.x + centro.y*d.y);
-      // c da quadrica   
-      c = centro.x*centro.x + centro.y*centro.y - r2;   
-   
-      // calcula o delta da quadrica
-      delta = b*b - 4*a*c;
+        for (float d = incrementer; d < lenght; d += incrementer) {
+            Vector2 newPoint = startPoint + direction * d;
+            points.push_back(newPoint);
+        }
 
-      // se negativo nao colide em hipotese alguma
-      if( delta < 0 ) 
-         return false;
-      else 
-      {
-         // calcula os pontos de interseccao 
-         s = ((-b)+sqrt(delta)) / (2*a);
-         t = ((-b)-sqrt(delta)) / (2*a);
-       
-         if( (t > 0 && t < 1) || (s > 0 && s < 1) )
-            return true;
-      }
-      return false;
-   }
-   
-   
-   inline void setPos(Vector _p)
-   {
-      p = _p;          
-   }
+        points.push_back(finalPoint);
+    }
 
-   inline void setDir(Vector _d)
-   {
-      d = _d;
-   }
-   
-   void render()
-   { 
-      Vector pf;
-      pf = p + d;
-      glBegin(GL_LINES);
-         glVertex2f(p.x, p.y);  
-         glVertex2f(pf.x, pf.y);  
-      glEnd();
-   }
-   
-   //plota o ponto de intersecao em funcao de s. 
-   //b indica se houve ou nao intesecao. 
-   void renderIntersection(float s, bool b)
-   {
-      if (b == false )
-         return;
-      
-      //calcula o ponto de intesecao na linha.   
-      Vector p1;
-      p1 = p + d*s;
-        
-      glPointSize(10);
-      glBegin(GL_POINTS);
-         glVertex2f(p1.x, p1.y);
-      glEnd();
-   }
+    void render() {
+        //CV::line(startPoint, finalPoint);
+
+        if (points.size() >= 2) {
+            CV::color(1, 0, 0);
+            for (int i = 0; i < points.size() - 1; ++i) {
+                //CV::circleFill(pontos[i].x, pontos[i].y, 5, 10);
+                CV::line(points[i].x, points[i].y, points[i + 1].x, points[i + 1].y);
+
+            }
+
+                Vector2 meio = (points[0] + points[points.size()-1]) * 0.5f;
+                Vector2 normalDirection = meio + getNormal() * -20.0f;
+                CV::color(0, 1.0, 0);
+                CV::line(meio.x, meio.y, normalDirection.x, normalDirection.y);
+
+        }
+    }
+
+    bool isCollided(Ball ball) override {
+         for(int i=0; i<points.size(); i++) {
+            if(checkIntersection(ball.position, ball.radius, points[i])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void calculateNormal() override {
+        if(points.size() > 1) {
+            Vector2 direcao = points[1] - points[0];
+            normal.set(-direcao.y, direcao.x);
+            normal.normalize();
+        }
+    }
+
+    Vector2 getNormal() override {
+        return normal;
+    }
+
+private:
+    bool checkIntersection(Vector2 circlePoint, float radius, Vector2 point) {
+        float dist = point.distance(circlePoint);
+        return dist <= radius;
+    }
+
 };
 
-#endif
+#endif // LINE_H_INCLUDED
