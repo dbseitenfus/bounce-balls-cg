@@ -2,31 +2,43 @@
 #define SQUARE_H_INCLUDED
 
 #include "Color.h"
-#include <string>
 #include "Vector2.h"
+#include "Line.h"
+#include "Collidable.h"
+#include <string>
 
-class Square {
+class Square : public Collidable {
 
 public:
-    Vector2 points[4];
+    Line* lines[4];
     int value;
     Color backgroundColor, textColor;
     const char* text;
+    int collidedLineIndex;
 
     Square(int x, int y, int size, Color _backgroundColor, Color _textColor, int _value) : backgroundColor(_backgroundColor), textColor(_textColor), value(_value) {
-        points[0] = Vector2(x, y);
-        points[1] = Vector2(x, y+size);
-        points[2] = Vector2(x+size, y+size);
-        points[3] = Vector2(x+size, y);
+        generateLines(x, y, size);
         generateText();
+        collidedLineIndex = 0;
+    }
+
+    void generateLines(int x, int y, int size) {
+        Vector2 p0 = *new Vector2(x, y);
+        Vector2 p1 = *new Vector2(x, y+size);
+        Vector2 p2 = *new Vector2(x+size, y+size);
+        Vector2 p3 = *new Vector2(x+size, y);
+
+        lines[0] = new Line(p0, p1);
+        lines[1] = new Line(p1, p2);
+        lines[2] = new Line(p2, p3);
+        lines[3] = new Line(p3, p0);
     }
 
     void render() {
-        CV::color(backgroundColor.r, backgroundColor.g, backgroundColor.b);
+        backgroundColor.render();
 
         for(int i=0; i<4; i++) {
-            int next = (i + 1) % 4;
-            CV::line(points[i], points[next]);
+            lines[i]->render();
         }
 
        /* CV::rectFill(x1, y1, x2, y2);
@@ -39,44 +51,24 @@ public:
         generateText();
     }
 
-    bool checkCollision(Vector2 positionVector) {
-    // Verifica se o ponto definido pelo vetor posição está dentro do quadrado
-        return pointInsideSquare(positionVector);
-    }
-
-    Vector2 calculateCollisionDirection(Vector2 positionVector) {
-        // Calcula a normal da superfície de colisão como a normal do plano do quadrado
-        Vector2 collisionNormal = calculateSurfaceNormal();
-
-        // Calcula o vetor direção para a refração (reflexão do vetor posição)
-        positionVector.normalize();
-        float aux = 2 * positionVector.dot(collisionNormal);
-        Vector2 collisionDirection = positionVector - collisionNormal * aux;
-
-
-        return collisionDirection;
-    }
-
-    Vector2 calculateSurfaceNormal() {
-        // Calcula a normal da superfície de colisão como o vetor perpendicular ao plano do quadrado
-        Vector2 edge1 = points[1] - points[0];
-        Vector2 edge2 = points[2] - points[0];
-        edge1.perpendicular().normalize();
-        return edge1;
-    }
-
-    bool pointInsideSquare(Vector2& point) {
-        // Verifica se o ponto está à esquerda de cada linha formada pelos lados do quadrado
-        for (int i = 0; i < 4; ++i) {
-            Vector2 a = points[i];
-            Vector2 b = points[(i + 1) % 4];
-            Vector2 edge = b - a;
-            Vector2 pointToA = point - a;
-            if (edge.cross(pointToA) < 0) {
-                return false; // O ponto está à esquerda da linha, logo está fora
+    bool isCollided(Ball ball) override {
+        for(int i=0; i<4; i++) {
+            if(lines[i]->isCollided(ball)) {
+                collidedLineIndex = i;
+                return true;
             }
         }
-        return true; // Se o ponto estiver à esquerda de todas as linhas, está dentro
+        return false;
+    }
+
+     void calculateNormal() {
+        Line *line = lines[collidedLineIndex];
+        line->calculateNormal();
+    }
+
+    Vector2 getNormal() {
+        Line *line = lines[collidedLineIndex];
+        return line->getNormal();
     }
 
 private:
