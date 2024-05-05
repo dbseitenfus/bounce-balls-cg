@@ -68,6 +68,14 @@ void CV::line( float x1, float y1, float x2, float y2 )
    glEnd();
 }
 
+void CV::line( Vector2 p1, Vector2 p2 )
+{
+   glBegin(GL_LINES);
+      glVertex2d(p1.x, p1.y);
+      glVertex2d(p2.x, p2.y);
+   glEnd();
+}
+
 void CV::rect( float x1, float y1, float x2, float y2 )
 {
    glBegin(GL_LINE_LOOP);
@@ -87,6 +95,7 @@ void CV::rectFill( float x1, float y1, float x2, float y2 )
       glVertex2d(x2, y1);
    glEnd();
 }
+
 void CV::rectFill( Vector2 p1, Vector2 p2 )
 {
    glBegin(GL_QUADS);
@@ -181,6 +190,19 @@ void CV::circleFill( float x, float y, float radius, int div )
          ang+=inc;
       }
    glEnd();
+}
+
+void CV::circleFill(Vector2 pos, float radius, int div) {
+    float ang = 0;
+    float inc = PI_2 / div;
+
+    glBegin(GL_POLYGON);
+    for (int lado = 1; lado <= div; lado++) {
+        Vector2 point(cos(ang) * radius, sin(ang) * radius);
+        glVertex2d(pos.x + point.x, pos.y + point.y);
+        ang += inc;
+    }
+    glEnd();
 }
 
 //coordenada de offset para desenho de objetos.
