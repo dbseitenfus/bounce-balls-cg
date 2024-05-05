@@ -35,13 +35,16 @@ public:
 
     std::vector<Ball> getBalls() {
         std::vector<Ball> balls = {};
-        float spacing = 40.0f; // Espaçamento entre as bolinhas
-        for (int i = 0; i < ballCapacity; ++i) {
+        float spacing = 40.0f;
+        for (int i = 0; i <= ballCapacity; i++) {
             Vector2 displacement = direction * (spacing * i); // Calcula o deslocamento com base no índice da bolinha e na direção
             balls.push_back(*new Ball(position + displacement, direction, 6, Color::YELLOW));
         }
-
         return balls;
+    }
+
+    void increaseCapacity() {
+        ballCapacity += 1;
     }
 
 
