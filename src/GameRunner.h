@@ -14,6 +14,7 @@ class GameRunner {
 
 Cannon *cannon;
 vector<Collider*> colliders;
+vector<Collider*> edges;
 vector<Ball> balls;
 
 float ballVelocity;
@@ -24,7 +25,7 @@ public:
         balls = {};
         cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 3);
         Square *square2 = new Square(250, 250, 50, Color::GREEN, Color::WHITE, 10);
-        int x = 10, y = 10, size = 490;
+        int x = 0, y = 0, size = screenWidth;
         Vector2 p0 = *new Vector2(x, y);
         Vector2 p1 = *new Vector2(x, y+size);
         Vector2 p2 = *new Vector2(x+size, y+size);
@@ -35,9 +36,10 @@ public:
 
         Square *square3 = new Square(50, 90, 30, Color::GREEN, Color::WHITE, 10);
 
-        colliders.push_back(line1);
-        colliders.push_back(line2);
-        colliders.push_back(line3);
+        edges.push_back(line1);
+        edges.push_back(line2);
+        edges.push_back(line3);
+
         colliders.push_back(square2);
         colliders.push_back(square3);
     }
@@ -63,10 +65,15 @@ public:
     }
 
     void fire() {
+        if(!isReadyToFire()) return;
         vector<Ball> newBalls = cannon->getBalls();
         for(int i=0; i<newBalls.size(); i++) {
             balls.push_back(newBalls[i]);
         }
+    }
+
+    bool isReadyToFire() {
+        return balls.size() == 0;
     }
 
     void updateBalls() {
@@ -83,8 +90,6 @@ public:
         }
     }
 
-
-
     void checkCollisions(Ball *ball) {
         for(int i=0; i<colliders.size(); i++) {
             Collider *collider = colliders[i];
@@ -97,7 +102,17 @@ public:
                 return;
             }
         }
+
+        for(int i=0; i<edges.size(); i++) {
+            Collider *collider = edges[i];
+            if(collider->isCollided(*ball)) {
+                collider->calculateNormal();
+                changeBallDirection(collider->getNormal(), ball);
+                return;
+            }
+        }
     }
+
 
     bool isBallAlive(Ball *ball) {
         return ball->position.y > 0;
