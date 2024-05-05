@@ -73,6 +73,14 @@ public:
         return normal;
     }
 
+    void decreaseValue() override {
+
+    }
+
+    int getValue() override {
+        return 1;
+    }
+
 private:
     bool checkIntersection(Vector2 circlePoint, float radius, Vector2 point) {
         float dist = point.distance(circlePoint);

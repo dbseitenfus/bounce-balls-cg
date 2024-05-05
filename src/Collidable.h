@@ -21,6 +21,15 @@ public:
     virtual void render() {
 
     }
+
+    //Utilizado para Squares
+    virtual void decreaseValue() {
+
+    }
+
+    virtual int getValue() {
+
+    }
 };
 
 #endif // COLLIDABLE_H_INCLUDED

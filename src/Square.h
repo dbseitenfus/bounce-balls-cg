@@ -71,6 +71,15 @@ public:
         return line->getNormal();
     }
 
+    void decreaseValue() override {
+        value -= 1;
+        generateText();
+    }
+
+    int getValue() override {
+        return value;
+    }
+
 private:
     void generateText() {
         text = std::to_string(value).c_str();
