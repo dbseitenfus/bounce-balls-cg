@@ -17,10 +17,10 @@ public:
         backgroundColor.render();
         CV::circleFill(position, radius, 30);
         CV::color(0,1,0);
-        CV::line(position, position+(direction*15));
+        //CV::line(position, position+(direction*15));
     }
 
-    void updatePosition(int velocity) {
+    void updatePosition(float velocity) {
         position.x += direction.x * velocity;
         position.y += direction.y * velocity;
     }
