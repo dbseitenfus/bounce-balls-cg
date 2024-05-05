@@ -4,6 +4,9 @@
 #include "Color.h"
 #include "Vector2.h"
 #include "Square.h"
+#include "CollisionDetector.h"
+#include "Line.h"
+#include "Collidable.h"
 #include <vector>
 #include <iostream>
 
@@ -14,42 +17,83 @@ public:
     Vector2 direction;
     std::vector<Ball> balls;
     Square *square;
+    Square *square2;
+    std::vector<Collidable*> collidables;
 
     float ballVelocity;
 
     Cannon(Vector2 _position, Vector2 _direction, Square *_square) : position(_position), direction(_direction), square(_square) {
-        ballVelocity = 0.01f;
+        ballVelocity = 0.1;
+        square2 = new Square(250, 250, 50, Color::GREEN, Color::WHITE, 5);
+        /*int x = 10, y = 10, size = 490;
+        Vector2 p0 = *new Vector2(x, y);
+        Vector2 p1 = *new Vector2(x, y+size);
+        Vector2 p2 = *new Vector2(x+size, y+size);
+        Vector2 p3 = *new Vector2(x+size, y);
+        Line *line1 = new Line(p0, p1);
+        Line *line2 = new Line(p1, p2);
+        Line *line3 = new Line(p2, p3);
+        Line *line4 = new Line(p3, p0);
+
+        collidables.push_back(line1);
+        collidables.push_back(line2);
+        collidables.push_back(line3);
+        collidables.push_back(line4);*/
+
+
+
+        int largura = 500, altura = 500, margin = 40;
+
+        Vector2 bordas[4];
+
+        bordas[0] = Vector2(margin,margin);
+        bordas[1] = Vector2(largura-margin,margin);
+        bordas[2] = Vector2(largura-margin,altura-margin);
+        bordas[3] = Vector2(margin,altura-margin);
+
+        collidables.push_back(new Line(bordas[0], bordas[1]));
+        collidables.push_back(new Line(bordas[1], bordas[2]));
+        collidables.push_back(new Line(bordas[2], bordas[3]));
+        collidables.push_back(new Line(bordas[3], bordas[0]));
+        //collidables.push_back(square);
+
+        collidables.push_back(square2);
+
+
+
     }
 
     void render(){
         //CV::circleFill(position, 20, 20); // Desenha o corpo do canhão
         //lineColor.render();
+        //square2->render();
+        renderCollidables();
         CV::color(1,1,0);
         Vector2 endPos = position + direction * 50; // Calcula a posição final do canhão
         CV::line(position, endPos); // Desenha o cano do canhão
 
         renderBalls();
         update();
+    }
 
-        //if(!balls.empty())
-        //std::cout << "ball[0] = " << balls[0].position.x << ", " << balls[0].position.y << std::endl;
+    void renderCollidables() {
+        for(int i=0; i<collidables.size(); i++) {
+            collidables[i]->render();
+        }
     }
 
     void renderBalls() {
         for (int i=0; i<balls.size(); i++) {
-            CV::color(1.0f, 0.0f, 0.0f); // Define a cor dos projéteis (vermelho)
-            CV::circleFill(balls[i].position, 15, 20); // Desenha os projéteis como círculos vermelhos
+            balls[i].render();
         }
     }
 
     void updateDirection(int mouseX, int mouseY) {
-        direction = Vector2::direction(position, Vector2(mouseX, mouseY));
-        //direction.normalize();
-        //std::cout << "Direction: " << direction.x << ", " << direction.y << std::endl;
+        direction = position.direction(Vector2(mouseX, mouseY));
     }
 
     void addBall(Vector2 pos, Vector2 direction) {
-        balls.push_back(Ball(pos, direction, 25, Color::YELLOW));
+        balls.push_back(Ball(pos, direction, 10, Color::YELLOW));
     }
 
     void fire() {
@@ -71,9 +115,25 @@ public:
     }
 
     void checkCollision(int ballIndex) {
-        if(square->checkCollision(balls[ballIndex].position)) {
-            std::cout << "COLIDIU!!!!!" << std::endl;
+        Ball *ball = &balls[ballIndex];
+
+        for(int i=0; i<collidables.size(); i++) {
+            Collidable *collidable = collidables[i];
+            if(collidable->isCollided(*ball)) {
+                collidable->calculateNormal();
+                generateNewDirection(collidable->getNormal(), ball);
+                return;
+            }
         }
+    }
+
+    void generateNewDirection(Vector2 normalColisao, Ball *ball) {
+        normalColisao.normalize();
+        float aux = direction.dot(normalColisao);
+        Vector2 v = normalColisao * aux;
+        v = v * 2;
+        ball->direction = ball->direction - v;
+        ball->direction.normalize();
     }
 
 };
