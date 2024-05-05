@@ -4,10 +4,10 @@
 #include "Color.h"
 #include "Vector2.h"
 #include "Line.h"
-#include "Collidable.h"
+#include "Collider.h"
 #include <string>
 
-class Square : public Collidable {
+class Square : public Collider {
 
 public:
     Line* lines[4];

@@ -3,7 +3,7 @@
 
 #include "Cannon.h"
 #include "Ball.h"
-#include "Collidable.h"
+#include "Collider.h"
 #include "Vector2.h"
 #include "Square.h"
 #include <vector>
@@ -13,7 +13,7 @@ using namespace std;
 class GameRunner {
 
 Cannon *cannon;
-vector<Collidable*> collidables;
+vector<Collider*> colliders;
 vector<Ball> balls;
 
 float ballVelocity;
@@ -33,11 +33,13 @@ public:
         Line *line2 = new Line(p1, p2);
         Line *line3 = new Line(p2, p3);
 
-        collidables.push_back(line1);
-        collidables.push_back(line2);
-        collidables.push_back(line3);
+        Square *square3 = new Square(50, 90, 30, Color::GREEN, Color::WHITE, 10);
 
-        collidables.push_back(square2);
+        colliders.push_back(line1);
+        colliders.push_back(line2);
+        colliders.push_back(line3);
+        colliders.push_back(square2);
+        colliders.push_back(square3);
     }
 
     void render() {
@@ -49,8 +51,8 @@ public:
     }
 
     void renderCollidables() {
-        for(int i=0; i<collidables.size(); i++) {
-            collidables[i]->render();
+        for(int i=0; i<colliders.size(); i++) {
+            colliders[i]->render();
         }
     }
 
@@ -83,13 +85,13 @@ public:
             return;
         }
 
-        for(int i=0; i<collidables.size(); i++) {
-            Collidable *collidable = collidables[i];
-            if(collidable->isCollided(*ball)) {
-                collidable->calculateNormal();
-                changeBallDirection(collidable->getNormal(), ball);
-                if(!isCollidableAlive(collidable)) {
-                    removeCollidable(i);
+        for(int i=0; i<colliders.size(); i++) {
+            Collider *collider = colliders[i];
+            if(collider->isCollided(*ball)) {
+                collider->calculateNormal();
+                changeBallDirection(collider->getNormal(), ball);
+                if(!isColliderAlive(collider)) {
+                    removeCollider(i);
                 }
                 return;
             }
@@ -104,12 +106,12 @@ public:
         balls.erase(balls.begin() + index);
     }
 
-    bool isCollidableAlive(Collidable *collidable) {
-        return collidable->getValue() > 0;
+    bool isColliderAlive(Collider *collider) {
+        return collider->getValue() > 0;
     }
 
-    void removeCollidable(int index) {
-        collidables.erase(collidables.begin() + index);
+    void removeCollider(int index) {
+        colliders.erase(colliders.begin() + index);
     }
 
     void changeBallDirection(Vector2 normalCollision, Ball *ball) {

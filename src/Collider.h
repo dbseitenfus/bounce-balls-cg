@@ -4,7 +4,7 @@
 #include "Ball.h"
 #include "Vector2.h"
 
-class Collidable {
+class Collider {
 public:
     virtual bool isCollided(Ball ball){
         return false;

@@ -2,9 +2,9 @@
 #define LINE_H_INCLUDED
 
 #include <vector>
-#include "Collidable.h"
+#include "Collider.h"
 
-class Line : public Collidable {
+class Line : public Collider {
 
 public:
     Vector2 startPoint, finalPoint;

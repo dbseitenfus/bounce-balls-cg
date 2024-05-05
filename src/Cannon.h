@@ -6,7 +6,7 @@
 #include "Square.h"
 #include "CollisionDetector.h"
 #include "Line.h"
-#include "Collidable.h"
+#include "Collider.h"
 #include <vector>
 #include <iostream>
 
