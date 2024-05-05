@@ -15,6 +15,7 @@ public:
     Color backgroundColor, textColor;
     const char* text;
     int collidedLineIndex;
+    int x1, y1, x2, y2;
 
     Square(int x, int y, int size, Color _backgroundColor, Color _textColor, int _value) : backgroundColor(_backgroundColor), textColor(_textColor), value(_value) {
         generateLines(x, y, size);
@@ -22,11 +23,20 @@ public:
         collidedLineIndex = 0;
     }
 
+    ~Square() {
+        delete[] text; // Liberar a memória alocada para o texto
+    }
+
     void generateLines(int x, int y, int size) {
+        x1 = x;
+        y1 = y;
+        x2 = x+size;
+        y2 = y+size;
+
         Vector2 p0 = *new Vector2(x, y);
-        Vector2 p1 = *new Vector2(x, y+size);
-        Vector2 p2 = *new Vector2(x+size, y+size);
-        Vector2 p3 = *new Vector2(x+size, y);
+        Vector2 p1 = *new Vector2(x, y2);
+        Vector2 p2 = *new Vector2(x2, y2);
+        Vector2 p3 = *new Vector2(x2, y);
 
         lines[0] = new Line(p0, p1);
         lines[1] = new Line(p1, p2);
@@ -37,13 +47,9 @@ public:
     void render() {
         backgroundColor.render();
 
-        for(int i=0; i<4; i++) {
-            lines[i]->render();
-        }
-
-       /* CV::rectFill(x1, y1, x2, y2);
+        CV::rectFill(x1, y1, x2, y2);
         CV::color(textColor.r, textColor.g, textColor.b);
-        CV::text(x1+(x2-x1)/2, y1+(y2-y1)/2, text);*/
+        CV::text(x1+(x2-x1)/2, y1+(y2-y1)/2, text);
     }
 
     void setValue(int _value) {
@@ -55,6 +61,7 @@ public:
         for(int i=0; i<4; i++) {
             if(lines[i]->isCollided(ball)) {
                 collidedLineIndex = i;
+                decreaseValue();
                 return true;
             }
         }
@@ -82,7 +89,9 @@ public:
 
 private:
     void generateText() {
-        text = std::to_string(value).c_str();
+        std::string str = std::to_string(value);
+        text = new char[str.length() + 1]; // Alocar memória para o texto
+        strcpy(const_cast<char*>(text), str.c_str()); // Copiar a string convertida para a memória alocada
     }
 };
 
