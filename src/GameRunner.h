@@ -47,7 +47,7 @@ public:
         cannon->render();
         renderCollidables();
         renderBalls();
-        update();
+        updateBalls();
     }
 
     void renderCollidables() {
@@ -69,22 +69,23 @@ public:
         }
     }
 
-    void update() {
+    void updateBalls() {
         for (int i=0; i<balls.size(); i++) {
-            balls[i].position.x += balls[i].direction.x * ballVelocity; // Atualiza a posição horizontal do projétil
-            balls[i].position.y += balls[i].direction.y * ballVelocity; // Atualiza a posição vertical do projétil
-            checkCollision(i);
+            Ball *ball = &balls[i];
+
+            if(!isBallAlive(ball)) {
+                removeBall(i);
+                return;
+            }
+
+            ball->updatePosition(ballVelocity);
+            checkCollisions(ball);
         }
     }
 
-    void checkCollision(int ballIndex) {
-        Ball *ball = &balls[ballIndex];
 
-        if(!isBallAlive(ball)) {
-            removeBall(ballIndex);
-            return;
-        }
 
+    void checkCollisions(Ball *ball) {
         for(int i=0; i<colliders.size(); i++) {
             Collider *collider = colliders[i];
             if(collider->isCollided(*ball)) {

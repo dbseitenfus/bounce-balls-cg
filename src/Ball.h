@@ -20,6 +20,11 @@ public:
         CV::line(position, position+(direction*15));
     }
 
+    void updatePosition(int velocity) {
+        position.x += direction.x * velocity;
+        position.y += direction.y * velocity;
+    }
+
 };
 
 #endif // BALL_H_INCLUDED
