@@ -127,14 +127,13 @@ public:
         }
     }
 
-    void generateNewDirection(Vector2 normalColisao, Ball *ball) {
-        normalColisao.normalize();
-        float aux = direction.dot(normalColisao);
-        Vector2 v = normalColisao * aux;
-        v = v * 2;
-        ball->direction = ball->direction - v;
-        ball->direction.normalize();
-    }
+    void generateNewDirection(Vector2 normalCollision, Ball *ball) {
+    float dotProduct = ball->direction.dot(normalCollision);
+    Vector2 reflection = ball->direction - (normalCollision * (2 * dotProduct));
+    ball->direction = reflection;
+    ball->direction.normalize();
+}
+
 
 };
 
