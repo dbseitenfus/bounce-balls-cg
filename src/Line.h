@@ -17,6 +17,7 @@ public:
     }
 
     void generatePoints() {
+        points.clear();
         points.push_back(startPoint);
 
         Vector2 direction = finalPoint - startPoint;
@@ -34,21 +35,14 @@ public:
     }
 
     void render() {
-        //CV::line(startPoint, finalPoint);
+        CV::line(startPoint, finalPoint);
+        renderPoints();
+    }
 
-        if (points.size() >= 2) {
-            CV::color(1, 0, 0);
-            for (int i = 0; i < points.size() - 1; ++i) {
-                //CV::circleFill(pontos[i].x, pontos[i].y, 5, 10);
-                CV::line(points[i].x, points[i].y, points[i + 1].x, points[i + 1].y);
-
-            }
-
-                Vector2 meio = (points[0] + points[points.size()-1]) * 0.5f;
-                Vector2 normalDirection = meio + getNormal() * -20.0f;
-                CV::color(0, 1.0, 0);
-                CV::line(meio.x, meio.y, normalDirection.x, normalDirection.y);
-
+    void renderPoints() {
+        CV::color(1,1,1);
+        for(int i=0; i<points.size(); i++) {
+            CV::point(points[i].x, points[i].y);
         }
     }
 
