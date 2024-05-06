@@ -7,6 +7,7 @@
 #include "Vector2.h"
 #include "Square.h"
 #include "Phase.h"
+#include "ScreenManager.h"
 #include <vector>
 #include <iostream>
 
@@ -73,6 +74,8 @@ public:
 
     void render() {
         if(isGameOver()) {
+            clearRenderables();
+            ScreenManager::getInstance()->setScreen(ScreenManager::GAME_OVER_SCREEN);
             return;
         }
 
@@ -86,6 +89,11 @@ public:
             turnStarted = false;
             nextTurn();
         }
+    }
+
+    void clearRenderables() {
+        colliders.clear();
+        balls.clear();
     }
 
     void renderCollidables() {
