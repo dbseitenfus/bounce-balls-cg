@@ -11,6 +11,8 @@ public:
     std::vector<Vector2> points;
     Vector2 normal;
 
+    int lastCollisionPointIndex;
+
     Line(Vector2 _startPoint, Vector2 _finalPoint) : startPoint(_startPoint), finalPoint(_finalPoint) {
         generatePoints();
         calculateNormal();
@@ -36,7 +38,7 @@ public:
 
     void render() {
         CV::line(startPoint, finalPoint);
-        renderPoints();
+        //renderPoints();
     }
 
     void renderPoints() {
@@ -49,10 +51,19 @@ public:
     bool isCollided(Ball ball) override {
          for(int i=0; i<points.size(); i++) {
             if(checkIntersection(ball.position, ball.radius, points[i])) {
+                lastCollisionPointIndex = i;
                 return true;
             }
         }
         return false;
+    }
+
+    bool isCollidedIntoACorner() override {
+        return isPointACorner(points[lastCollisionPointIndex]);
+    }
+
+    bool isPointACorner(Vector2 point) {
+        return point == startPoint || point == finalPoint;
     }
 
     void calculateNormal() override {

@@ -10,6 +10,10 @@ public:
         return false;
     }
 
+    virtual bool isCollidedIntoACorner() {
+
+    }
+
     virtual void calculateNormal() {
 
     }

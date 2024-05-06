@@ -267,7 +267,7 @@
 1632060794 c:\users\daniel\documents\github\include\gl\freeglut_ext.h
 	<stdarg.h>
 
-1714811792 c:\users\daniel\documents\github\bounce-balls-cg\src\vector2.h
+1715020735 c:\users\daniel\documents\github\bounce-balls-cg\src\vector2.h
 	<cmath>
 	<cstdio>
 
@@ -290,7 +290,7 @@
 	"HomeScreen.h"
 	<string>
 
-1715017961 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
+1715020878 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
 	"Color.h"
 	"Vector2.h"
 	"Line.h"
@@ -315,7 +315,7 @@
 
 1186514978 c:\users\daniel\documents\github\bounce-balls-cg\src\vector.h
 
-1715016128 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
+1715020794 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
 	<vector>
 	"Collider.h"
 
@@ -365,7 +365,7 @@
 	"Ball.h"
 	"Vector2.h"
 
-1715015553 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+1715020987 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
 	"Cannon.h"
 	"Ball.h"
 	"Collider.h"
@@ -373,8 +373,9 @@
 	"Square.h"
 	"Phase.h"
 	<vector>
+	<iostream>
 
-1714962574 c:\users\daniel\documents\github\bounce-balls-cg\src\collider.h
+1715020447 c:\users\daniel\documents\github\bounce-balls-cg\src\collider.h
 	"Ball.h"
 	"Vector2.h"
 

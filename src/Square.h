@@ -77,6 +77,10 @@ public:
         return false;
     }
 
+    bool isCollidedIntoACorner() override {
+        return lines[collidedLineIndex]->isCollidedIntoACorner();
+    }
+
      void calculateNormal() {
         Line *line = lines[collidedLineIndex];
         line->calculateNormal();
