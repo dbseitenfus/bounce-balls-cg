@@ -18,7 +18,6 @@ Cannon *cannon;
 vector<Collider*> colliders;
 vector<Collider*> edges;
 vector<Ball> balls;
-float ballVelocity;
 Phase *phase;
 int screenWidth, screenHeight;
 int turnIndex;
@@ -28,23 +27,18 @@ Color backgroundColor = Color::getBackgroundColor();
 
 public:
     GameRunner(int _screenWidth, int _screenHeight) : screenWidth(_screenWidth), screenHeight(_screenHeight) {
-        ballVelocity = 0.1;
         balls = {};
         turnIndex = 0;
         turnStarted = false;
-        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 1);
+        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 3);
         createEdges();
 
         phase = new Phase(screenWidth);
         loadPhaseTurn(turnIndex);
-
-        //Square *square2 = new Square(250, 250, 50, Color::GREEN, Color::WHITE, 10);
-       // Square *square3 = new Square(50, 90, 30, Color::GREEN, Color::WHITE, 10);
-        //colliders.push_back(square2);
-        //colliders.push_back(square3);
     }
 
     void loadPhaseTurn(int turn) {
+        if(turn > phase->colliders.size()-1) return;
         vector<Collider*> phaseCollider = phase->colliders[turn];
         for(int i=0; i<phaseCollider.size(); i++) {
             Collider *collider = phaseCollider[i];
@@ -78,14 +72,17 @@ public:
     }
 
     void render() {
-        CV::clear(backgroundColor.r, backgroundColor.g, backgroundColor.b); //TODO: Trocar a cor
+        if(isGameOver()) {
+            return;
+        }
+
+        CV::clear(backgroundColor.r, backgroundColor.g, backgroundColor.b);
         cannon->render();
         renderCollidables();
         renderBalls();
         updateBalls();
 
         if(isTurnFinished()) {
-            cout << "NEXT TURN!!!!!";
             turnStarted = false;
             nextTurn();
         }
@@ -126,7 +123,7 @@ public:
                 return;
             }
 
-            ball->updatePosition(ballVelocity);
+            ball->updatePosition(phase->ballVelocity);
             checkCollisions(ball);
         }
     }
@@ -154,12 +151,20 @@ public:
         }
     }
 
+    bool isGameOver() {
+        for(int i=0; i<colliders.size(); i++) {
+            Collider *collider = colliders[i];
+            Vector2 position = collider->getPosition();
+            return position.y - collider->getSize()/2 <= 0;
+        }
+    }
+
     bool isTurnFinished() {
         return turnStarted && isReadyToFire();
     }
 
     bool isBallAlive(Ball *ball) {
-        return ball->position.y > 0;
+        return ball->position.y > 0 && ball->position.x > 0 && ball->position.x < screenWidth && ball->position.y < screenHeight;
     }
 
     void removeBall(int index) {
