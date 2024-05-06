@@ -57,6 +57,10 @@ public:
         return *this;
     }
 
+    bool operator == (const Vector2& v) { // soma e atribuição
+        return x == v.x && y == v.y;
+    }
+
     float dot(const Vector2& v) const { // produto escalar
         return x * v.x + y * v.y;
     }
