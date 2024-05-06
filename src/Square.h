@@ -115,12 +115,19 @@ private:
     }
 
         void generateBackgroundColor() {
-            if(value>0 && value<=10) {
+            if(value > 0 && value <= 10) {
                 backgroundColor = Color::MAGIC_MINT;
-            }else{
-                backgroundColor = Color::RED;
+            } else if (value > 10 && value <= 20){
+                backgroundColor = Color::LEMON_YELLOW;
+            } else if (value > 20 && value <= 30) {
+                backgroundColor = Color::JASMINE;
+            } else if (value > 30 && value <= 50) {
+                backgroundColor = Color::MELON_APRICOT;
+            } else if (value > 50 && value <= 80) {
+                backgroundColor = Color::TOMATO;
+            } else {
+                backgroundColor = Color::AMERICAN_PURPLE;
             }
-
         }
 };
 

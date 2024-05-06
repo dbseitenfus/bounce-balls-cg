@@ -20,6 +20,11 @@ public:
     static const Color BLACK;
     static const Color YELLOW;
     static const Color MAGIC_MINT;
+    static const Color LEMON_YELLOW;
+    static const Color JASMINE;
+    static const Color MELON_APRICOT;
+    static const Color TOMATO;
+    static const Color AMERICAN_PURPLE;
 
     float r, g, b, alpha;
 
@@ -59,5 +64,10 @@ const Color Color::BLACK(0, 0, 0);
 const Color Color::YELLOW(1, 1, 0);
 
 const Color Color::MAGIC_MINT(0.7098, 0.9568, 0.7325);
+const Color Color::LEMON_YELLOW(1, 0.945098039, 0.619607843);
+const Color Color::JASMINE(1, 0.8662745098, 0.54117647);
+const Color Color::MELON_APRICOT(1, 0.729411764, 0.41960743);
+const Color Color::TOMATO(1, 0.396078431, 0.262745098);
+const Color Color::AMERICAN_PURPLE(0.258823529, 0.137254902, 0.262745098);
 
 #endif // COLOR_H_INCLUDED
