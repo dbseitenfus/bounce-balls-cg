@@ -5,6 +5,7 @@
 #include "Vector2.h"
 #include "Line.h"
 #include "Collider.h"
+#include "Text.h"
 #include <string>
 #include <iostream>
 
@@ -14,19 +15,18 @@ public:
     Line* lines[4];
     int value;
     Color backgroundColor, textColor;
-    const char* text;
+    //const char* text;
+    Text *text;
     int collidedLineIndex;
     int x1, y1, x2, y2, size;
+    int textPaddingLeft;
 
     Square(int x, int y, int _size, Color _backgroundColor, Color _textColor, int _value) : backgroundColor(_backgroundColor), textColor(_textColor), value(_value), size(_size) {
+        text = new Text();
         generateLines(x, y, size);
         generateText();
         generateBackgroundColor();
         collidedLineIndex = 0;
-    }
-
-    ~Square() {
-        delete[] text; // Liberar a memória alocada para o texto
     }
 
     void generateLines(int x, int y, int size) {
@@ -48,10 +48,16 @@ public:
 
     void render() {
         backgroundColor.render();
-
         CV::rectFill(x1, y1, x2, y2);
-        CV::color(textColor.r, textColor.g, textColor.b);
-        CV::text(x1+(x2-x1)/2, y1+(y2-y1)/2, text);
+        text->render();
+        renderLines();
+    }
+
+    void renderLines() {
+        textColor.render();
+        for(int i=0; i<4; i++) {
+            lines[i]->render();
+        }
     }
 
     void setValue(int _value) {
@@ -91,12 +97,13 @@ public:
     }
 
     void setPosition(Vector2 _position) override {
-        std::cout << "\natualizando posicao!!! " << _position.x;
         generateLines(_position.x, _position.y, size);
+        generateText();
     }
 
     void setPositionY(float _y) override {
         generateLines(x1, _y, size);
+        generateText();
     }
 
     Vector2 getPosition() override {
@@ -109,9 +116,18 @@ public:
 
 private:
     void generateText() {
-        std::string str = std::to_string(value);
-        text = new char[str.length() + 1]; // Alocar memória para o texto
-        strcpy(const_cast<char*>(text), str.c_str()); // Copiar a string convertida para a memória alocada
+        text->generateTextByValue(value);
+        text->color = Color::getBackgroundColor();
+        text->x = (x1+(x2-x1)/2)-textPaddingLeft;
+        text->y = y1+(y2-y1)/2;
+
+        if(text->textLength >= 100) {
+            textPaddingLeft = 20;
+        } else if (text->textLength >= 10) {
+            textPaddingLeft = 20;
+        } else {
+            textPaddingLeft = 5;
+        }
     }
 
         void generateBackgroundColor() {
@@ -128,6 +144,8 @@ private:
             } else {
                 backgroundColor = Color::AMERICAN_PURPLE;
             }
+
+            textColor = Color::getBackgroundColor();
         }
 };
 

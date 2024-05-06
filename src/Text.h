@@ -10,6 +10,7 @@
 
 #include "Color.h"
 #include "gl_canvas2d.h"
+#include <string>
 
 /**
  * Classe para renderização de texto na tela.
@@ -21,6 +22,7 @@ public:
     const char* text;
     Color color;
     int spacing;
+    int textLength;
 
     /**
      *  Construtor da classe Text.
@@ -35,12 +37,34 @@ public:
         spacing = 10;
     }
 
+    Text(int _x, int _y, int value, Color _color) : x(_x), y(_y), color(_color) {
+        generateTextByValue(value);
+    }
+
+    Text() {
+        x=-1;
+        y=-1;
+        text = "";
+        spacing = 10;
+    }
+
+    ~Text() {
+        delete[] text; // Liberar a memória alocada para o texto
+    }
+
     /**
      * Renderiza o texto na tela.
      */
     void render() {
         color.render();
         CV::text(x, y, text, spacing);
+    }
+
+    void generateTextByValue(int _value) {
+        std::string str = std::to_string(_value);
+        textLength = str.length();
+        text = new char[textLength + 1]; // Alocar memória para o texto
+        strcpy(const_cast<char*>(text), str.c_str()); // Copiar a string convertida para a memória alocada
     }
 };
 
