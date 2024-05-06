@@ -30,6 +30,22 @@ public:
     virtual int getValue() {
 
     }
+
+    virtual void setPosition(Vector2 _position) {
+
+    }
+
+    virtual void setPositionY(float _y) {
+
+    }
+
+    virtual Vector2 getPosition() {
+
+    }
+
+    virtual int getSize() {
+
+    }
 };
 
 #endif // COLLIDABLE_H_INCLUDED

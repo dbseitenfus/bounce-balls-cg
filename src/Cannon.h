@@ -19,7 +19,6 @@ public:
 
     Cannon(Vector2 _position, Vector2 _direction, int _ballCapacity) : position(_position), direction(_direction), ballCapacity(_ballCapacity) {
 
-
     }
 
     void render(){
@@ -27,7 +26,6 @@ public:
         Vector2 endPos = position + direction * 50; // Calcula a posição final do canhão
         CV::line(position, endPos); // Desenha o cano do canhão
     }
-
 
     void updateDirection(int mouseX, int mouseY) {
         direction = position.direction(Vector2(mouseX, mouseY));

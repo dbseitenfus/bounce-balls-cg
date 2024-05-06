@@ -6,6 +6,7 @@
 #include "Line.h"
 #include "Collider.h"
 #include <string>
+#include <iostream>
 
 class Square : public Collider {
 
@@ -15,11 +16,12 @@ public:
     Color backgroundColor, textColor;
     const char* text;
     int collidedLineIndex;
-    int x1, y1, x2, y2;
+    int x1, y1, x2, y2, size;
 
-    Square(int x, int y, int size, Color _backgroundColor, Color _textColor, int _value) : backgroundColor(_backgroundColor), textColor(_textColor), value(_value) {
+    Square(int x, int y, int _size, Color _backgroundColor, Color _textColor, int _value) : backgroundColor(_backgroundColor), textColor(_textColor), value(_value), size(_size) {
         generateLines(x, y, size);
         generateText();
+        generateBackgroundColor();
         collidedLineIndex = 0;
     }
 
@@ -55,6 +57,7 @@ public:
     void setValue(int _value) {
         value = _value;
         generateText();
+        generateBackgroundColor();
     }
 
     bool isCollided(Ball ball) override {
@@ -87,12 +90,38 @@ public:
         return value;
     }
 
+    void setPosition(Vector2 _position) override {
+        std::cout << "\natualizando posicao!!! " << _position.x;
+        generateLines(_position.x, _position.y, size);
+    }
+
+    void setPositionY(float _y) override {
+        generateLines(x1, _y, size);
+    }
+
+    Vector2 getPosition() override {
+        return *new Vector2(x1, y1);
+    }
+
+    int getSize() override {
+        return size;
+    }
+
 private:
     void generateText() {
         std::string str = std::to_string(value);
         text = new char[str.length() + 1]; // Alocar memória para o texto
         strcpy(const_cast<char*>(text), str.c_str()); // Copiar a string convertida para a memória alocada
     }
+
+        void generateBackgroundColor() {
+            if(value>0 && value<=10) {
+                backgroundColor = Color::MAGIC_MINT;
+            }else{
+                backgroundColor = Color::RED;
+            }
+
+        }
 };
 
 

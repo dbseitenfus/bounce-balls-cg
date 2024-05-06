@@ -2,6 +2,7 @@
 
 TODO-DO:
     - Fazer destrutores
+    - Verificar colisão entre square- em quinas, em alguns momentos a bola colide centenas de vezes
 
 - Extras:
     - Estrutura de OO para colisão. Classe Collidable possui duas funções virtuais para detecção de colisão e geração do vetor normal para reflexão.
@@ -23,8 +24,7 @@ TODO-DO:
 
 using namespace std;
 
-//largura e altura inicial da tela . Alteram com o redimensionamento de tela.
-int screenWidth = 500, screenHeight = 500;
+int screenWidth = 750, screenHeight = 800;
 HomeScreen *homeScreen;
 GameRunner *gameRunner;
 
@@ -50,10 +50,9 @@ void keyboardUp(int key) {
 void mouse(int button, int state, int wheel, int direction, int x, int y) {
     if(ScreenManager::getInstance()->currentScreen == ScreenManager::HOME_SCREEN) {
         homeScreen->onMouseUpdated(x, y, state);
-    }else if(ScreenManager::getInstance()->currentScreen == ScreenManager::GAME_SCREEN) {
+    } else if(ScreenManager::getInstance()->currentScreen == ScreenManager::GAME_SCREEN) {
         gameRunner->onMouseUpdated(x, y, state);
     }
-
 }
 
 int main(void) {

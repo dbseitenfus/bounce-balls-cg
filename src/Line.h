@@ -67,12 +67,31 @@ public:
         return normal;
     }
 
+    /**
+    TODO: UNUSED, TO REMOVE */
+
     void decreaseValue() override {
 
     }
 
     int getValue() override {
         return 1;
+    }
+
+    void setPosition(Vector2 _position) override {
+
+    }
+
+    void setPositionY(float _y) override {
+
+    }
+
+    Vector2 getPosition() override {
+        return startPoint;
+    }
+
+    int getSize() override {
+        return 0;
     }
 
 private:

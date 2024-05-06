@@ -6,7 +6,7 @@ private:
     static ScreenManager *screenManager;
 
     ScreenManager() {
-        currentScreen = HOME_SCREEN;
+        currentScreen = GAME_SCREEN;
     }
 
 public:

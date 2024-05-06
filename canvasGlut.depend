@@ -228,19 +228,20 @@
 1193164156 c:\users\daniel\documents\cg\demos\daniel\1_empty_project\src\relogio.h
 	"gl_canvas2d.h"
 
-1711224735 source:c:\users\daniel\documents\github\bounce-balls-cg\src\bmp.cpp
+1712620677 source:c:\users\daniel\documents\github\bounce-balls-cg\src\bmp.cpp
 	"Bmp.h"
 	<string.h>
+	<iostream>
 
-1711224072 c:\users\daniel\documents\github\bounce-balls-cg\src\bmp.h
+1712620476 c:\users\daniel\documents\github\bounce-balls-cg\src\bmp.h
 	<stdio.h>
 	<stdlib.h>
 
-1714782020 source:c:\users\daniel\documents\github\bounce-balls-cg\src\gl_canvas2d.cpp
+1714791278 source:c:\users\daniel\documents\github\bounce-balls-cg\src\gl_canvas2d.cpp
 	"gl_canvas2d.h"
 	<GL/glut.h>
 
-1710341387 c:\users\daniel\documents\github\bounce-balls-cg\src\gl_canvas2d.h
+1714791313 c:\users\daniel\documents\github\bounce-balls-cg\src\gl_canvas2d.h
 	<stdio.h>
 	<stdlib.h>
 	<math.h>
@@ -266,7 +267,7 @@
 1632060794 c:\users\daniel\documents\github\include\gl\freeglut_ext.h
 	<stdarg.h>
 
-1714777415 c:\users\daniel\documents\github\bounce-balls-cg\src\vector2.h
+1714811792 c:\users\daniel\documents\github\bounce-balls-cg\src\vector2.h
 	<cmath>
 	<cstdio>
 
@@ -279,43 +280,43 @@
 1193164156 c:\users\daniel\documents\github\bounce-balls-cg\src\relogio.h
 	"gl_canvas2d.h"
 
-1714781925 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
+1714960852 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
 	<GL/glut.h>
 	<GL/freeglut_ext.h>
 	"gl_canvas2d.h"
-	"Square.h"
-	"Ball.h"
-	"Cannon.h"
+	"GameRunner.h"
 	"Vector2.h"
+	"ScreenManager.h"
+	"HomeScreen.h"
 	<string>
-	<GL/glut.h>
-	<stdio.h>
-	<math.h>
-	"Vector.h"
+
+1714967057 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
+	"Color.h"
+	"Vector2.h"
 	"Line.h"
-
-1714779452 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
-	"Color.h"
+	"Collider.h"
 	<string>
-	"Vector2.h"
+	<iostream>
 
-1713993251 c:\users\daniel\documents\github\bounce-balls-cg\src\color.h
+1714966905 c:\users\daniel\documents\github\bounce-balls-cg\src\color.h
 
-1714620155 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
+1714911040 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
 
-1714778124 c:\users\daniel\documents\github\bounce-balls-cg\src\cannon.h
+1714916681 c:\users\daniel\documents\github\bounce-balls-cg\src\cannon.h
 	"Color.h"
 	"Vector2.h"
 	"Square.h"
+	"CollisionDetector.h"
+	"Line.h"
+	"Collider.h"
 	<vector>
 	<iostream>
 
 1186514978 c:\users\daniel\documents\github\bounce-balls-cg\src\vector.h
 
-1210887374 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
-	<GL/glut.h>
-	"Vector.h"
-	"Circle.h"
+1714962696 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
+	<vector>
+	"Collider.h"
 
 1193917132 c:\users\daniel\documents\github\bounce-balls-cg\src\circle.h
 
@@ -323,4 +324,59 @@
 	"Vector.h"
 	<math.h>
 	<stdio.h>
+
+1714896765 c:\users\daniel\documents\github\bounce-balls-cg\src\screenmanager.h
+
+1714791563 c:\users\daniel\documents\github\bounce-balls-cg\src\homescreen.h
+	"ButtonManager.h"
+	"ScreenManager.h"
+
+1714787841 c:\users\daniel\documents\github\bounce-balls-cg\src\buttonmanager.h
+	<vector>
+	<functional>
+	"Button.h"
+	"Color.h"
+
+1714787635 c:\users\daniel\documents\github\bounce-balls-cg\src\button.h
+	"gl_canvas2d.h"
+	"Color.h"
+	"Math.h"
+	"Text.h"
+	"Image.h"
+
+1712615578 c:\users\daniel\documents\github\bounce-balls-cg\src\math.h
+	<math.h>
+
+1714791416 c:\users\daniel\documents\github\bounce-balls-cg\src\text.h
+	"Color.h"
+	"gl_canvas2d.h"
+
+1712618500 c:\users\daniel\documents\github\bounce-balls-cg\src\image.h
+	"Bmp.h"
+
+1714885928 c:\users\daniel\documents\github\bounce-balls-cg\src\collisiondetector.h
+	"Vector2.h"
+	"Ball.h"
+	"Line.h"
+
+1714907229 c:\users\daniel\documents\github\bounce-balls-cg\src\collidable.h
+	"Ball.h"
+	"Vector2.h"
+
+1714964706 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+	"Cannon.h"
+	"Ball.h"
+	"Collider.h"
+	"Vector2.h"
+	"Square.h"
+	"Phase.h"
+	<vector>
+
+1714962574 c:\users\daniel\documents\github\bounce-balls-cg\src\collider.h
+	"Ball.h"
+	"Vector2.h"
+
+1714967066 c:\users\daniel\documents\github\bounce-balls-cg\src\phase.h
+	<vector>
+	"Collider.h"
 

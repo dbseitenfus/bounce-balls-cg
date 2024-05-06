@@ -6,6 +6,7 @@
 #include "Collider.h"
 #include "Vector2.h"
 #include "Square.h"
+#include "Phase.h"
 #include <vector>
 
 using namespace std;
@@ -16,32 +17,61 @@ Cannon *cannon;
 vector<Collider*> colliders;
 vector<Collider*> edges;
 vector<Ball> balls;
-
 float ballVelocity;
+Phase *phase;
+int screenWidth, screenHeight;
+int turnIndex;
+bool turnStarted;
 
 public:
-    GameRunner(int screenWidth, int screenHeight) {
+    GameRunner(int _screenWidth, int _screenHeight) : screenWidth(_screenWidth), screenHeight(_screenHeight) {
         ballVelocity = 0.1;
         balls = {};
-        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 3);
-        Square *square2 = new Square(250, 250, 50, Color::GREEN, Color::WHITE, 10);
-        int x = 0, y = 0, size = screenWidth;
+        turnIndex = 0;
+        turnStarted = false;
+        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 1);
+        createEdges();
+
+        phase = new Phase(screenWidth);
+        loadPhaseTurn(turnIndex);
+
+        //Square *square2 = new Square(250, 250, 50, Color::GREEN, Color::WHITE, 10);
+       // Square *square3 = new Square(50, 90, 30, Color::GREEN, Color::WHITE, 10);
+        //colliders.push_back(square2);
+        //colliders.push_back(square3);
+    }
+
+    void loadPhaseTurn(int turn) {
+        vector<Collider*> phaseCollider = phase->colliders[turn];
+        for(int i=0; i<phaseCollider.size(); i++) {
+            Collider *collider = phaseCollider[i];
+            collider->setPositionY(screenHeight-collider->getSize());
+            colliders.push_back(collider);
+        }
+    }
+
+    void nextTurn() {
+        turnIndex += 1;
+        for(int i=0; i<colliders.size(); i++) {
+            Vector2 position = colliders[i]->getPosition();
+            position.y -= colliders[i]->getSize();
+            colliders[i]->setPosition(position);
+        }
+        loadPhaseTurn(turnIndex);
+    }
+
+    void createEdges() {
+        int x = 0, y = 0;
         Vector2 p0 = *new Vector2(x, y);
-        Vector2 p1 = *new Vector2(x, y+size);
-        Vector2 p2 = *new Vector2(x+size, y+size);
-        Vector2 p3 = *new Vector2(x+size, y);
+        Vector2 p1 = *new Vector2(x, y+screenHeight);
+        Vector2 p2 = *new Vector2(x+screenWidth, y+screenHeight);
+        Vector2 p3 = *new Vector2(x+screenWidth, y);
         Line *line1 = new Line(p0, p1);
         Line *line2 = new Line(p1, p2);
         Line *line3 = new Line(p2, p3);
-
-        Square *square3 = new Square(50, 90, 30, Color::GREEN, Color::WHITE, 10);
-
         edges.push_back(line1);
         edges.push_back(line2);
         edges.push_back(line3);
-
-        colliders.push_back(square2);
-        colliders.push_back(square3);
     }
 
     void render() {
@@ -50,6 +80,12 @@ public:
         renderCollidables();
         renderBalls();
         updateBalls();
+
+        if(isTurnFinished()) {
+            cout << "NEXT TURN!!!!!";
+            turnStarted = false;
+            nextTurn();
+        }
     }
 
     void renderCollidables() {
@@ -65,11 +101,13 @@ public:
     }
 
     void fire() {
-        if(!isReadyToFire()) return;
+        turnStarted = true;
         vector<Ball> newBalls = cannon->getBalls();
         for(int i=0; i<newBalls.size(); i++) {
             balls.push_back(newBalls[i]);
         }
+
+        cannon->increaseCapacity();
     }
 
     bool isReadyToFire() {
@@ -113,6 +151,9 @@ public:
         }
     }
 
+    bool isTurnFinished() {
+        return turnStarted && isReadyToFire();
+    }
 
     bool isBallAlive(Ball *ball) {
         return ball->position.y > 0;
@@ -141,11 +182,9 @@ public:
         cannon->updateDirection(mx, my);
 
         if(state == 0) {
-            fire();
+            if(isReadyToFire()) fire();
         }
-
     }
-
 
 };
 

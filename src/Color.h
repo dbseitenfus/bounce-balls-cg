@@ -19,6 +19,7 @@ public:
     static const Color GREY;
     static const Color BLACK;
     static const Color YELLOW;
+    static const Color MAGIC_MINT;
 
     float r, g, b, alpha;
 
@@ -56,5 +57,7 @@ const Color Color::WHITE(1, 1, 1);
 const Color Color::GREY(0.8, 0.8, 0.8);
 const Color Color::BLACK(0, 0, 0);
 const Color Color::YELLOW(1, 1, 0);
+
+const Color Color::MAGIC_MINT(0.7098, 0.9568, 0.7325);
 
 #endif // COLOR_H_INCLUDED
