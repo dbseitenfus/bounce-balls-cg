@@ -290,15 +290,16 @@
 	"HomeScreen.h"
 	<string>
 
-1715014576 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
+1715017961 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
 	"Color.h"
 	"Vector2.h"
 	"Line.h"
 	"Collider.h"
+	"Text.h"
 	<string>
 	<iostream>
 
-1715014412 c:\users\daniel\documents\github\bounce-balls-cg\src\color.h
+1715017240 c:\users\daniel\documents\github\bounce-balls-cg\src\color.h
 
 1714911040 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
 
@@ -314,7 +315,7 @@
 
 1186514978 c:\users\daniel\documents\github\bounce-balls-cg\src\vector.h
 
-1714962696 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
+1715016128 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
 	<vector>
 	"Collider.h"
 
@@ -347,9 +348,10 @@
 1712615578 c:\users\daniel\documents\github\bounce-balls-cg\src\math.h
 	<math.h>
 
-1714791416 c:\users\daniel\documents\github\bounce-balls-cg\src\text.h
+1715017995 c:\users\daniel\documents\github\bounce-balls-cg\src\text.h
 	"Color.h"
 	"gl_canvas2d.h"
+	<string>
 
 1712618500 c:\users\daniel\documents\github\bounce-balls-cg\src\image.h
 	"Bmp.h"
@@ -363,7 +365,7 @@
 	"Ball.h"
 	"Vector2.h"
 
-1714964706 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+1715015553 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
 	"Cannon.h"
 	"Ball.h"
 	"Collider.h"

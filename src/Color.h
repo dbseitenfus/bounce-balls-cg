@@ -25,6 +25,7 @@ public:
     static const Color MELON_APRICOT;
     static const Color TOMATO;
     static const Color AMERICAN_PURPLE;
+    static const Color DEEP_SPACE_SPARKLE;
 
     float r, g, b, alpha;
 
@@ -32,7 +33,10 @@ public:
         CV::color(r,g,b);
     }
 
-private:
+    static Color getBackgroundColor() {
+        return Color::DEEP_SPACE_SPARKLE;
+    }
+
     /**
      * Construtor da classe Color.
      * @param _r Componente vermelho da cor.
@@ -53,8 +57,11 @@ private:
      */
     Color(float _r, float _g, float _b, float _alpha) : r(_r), g(_g), b(_b), alpha(_alpha) {}
 
+    Color() {}
+
 };
 
+/** Basic Colors */
 const Color Color::RED(1, 0, 0);
 const Color Color::GREEN(0, 1, 0);
 const Color Color::BLUE(0, 0, 1);
@@ -63,11 +70,15 @@ const Color Color::GREY(0.8, 0.8, 0.8);
 const Color Color::BLACK(0, 0, 0);
 const Color Color::YELLOW(1, 1, 0);
 
+/** Squares Colors */
 const Color Color::MAGIC_MINT(0.7098, 0.9568, 0.7325);
 const Color Color::LEMON_YELLOW(1, 0.945098039, 0.619607843);
 const Color Color::JASMINE(1, 0.8662745098, 0.54117647);
 const Color Color::MELON_APRICOT(1, 0.729411764, 0.41960743);
 const Color Color::TOMATO(1, 0.396078431, 0.262745098);
 const Color Color::AMERICAN_PURPLE(0.258823529, 0.137254902, 0.262745098);
+
+/** Background Color*/
+const Color Color::DEEP_SPACE_SPARKLE(0.239215686, 0.407843137, 0.407843137);
 
 #endif // COLOR_H_INCLUDED

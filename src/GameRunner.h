@@ -23,6 +23,8 @@ int screenWidth, screenHeight;
 int turnIndex;
 bool turnStarted;
 
+Color backgroundColor = Color::getBackgroundColor();
+
 public:
     GameRunner(int _screenWidth, int _screenHeight) : screenWidth(_screenWidth), screenHeight(_screenHeight) {
         ballVelocity = 0.1;
@@ -75,7 +77,7 @@ public:
     }
 
     void render() {
-        CV::clear(0.0f, 0.0f, 0.2f); //TODO: Trocar a cor
+        CV::clear(backgroundColor.r, backgroundColor.g, backgroundColor.b); //TODO: Trocar a cor
         cannon->render();
         renderCollidables();
         renderBalls();
