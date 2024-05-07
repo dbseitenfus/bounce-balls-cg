@@ -2,7 +2,9 @@
 
 TODO-DO:
     - Fazer destrutores
-    - Verificar colisão entre square- em quinas, em alguns momentos a bola colide centenas de vezes
+    - Verificar colisão entre square-ball em quinas, em alguns momentos a bola colide centenas de vezes
+    - Criar superclasse SCREEN pra evitar duplicação de código
+    - Modificar o delay de lançamento de frame para tempo
 
 - Extras:
     - Tela inicial
@@ -12,7 +14,7 @@ TODO-DO:
                     Collidable
                     /         \
                   Line ---- Square\
-        - Screen Manager com design pattern Singleton para gerenciamento de telas
+        - Screen Manager com design pattern Singleton para gerenciamento de telas.
         - Mediator para ..... ?
 
     - Interação/reflexão da bola com o canto dos quadrados
@@ -28,7 +30,9 @@ TODO-DO:
 #include "ScreenManager.h"
 #include "HomeScreen.h"
 #include "GameOverScreen.h"
+#include "Frames.h"
 #include <string>
+#include <iostream>
 
 using namespace std;
 
@@ -36,8 +40,10 @@ int screenWidth = 750, screenHeight = 500;
 HomeScreen *homeScreen;
 GameRunner *gameRunner;
 GameOverScreen *gameOverScreen;
+Frames *fpsController;
 
 void render() {
+    fpsController->calculateFps();
     int currentScreen = ScreenManager::getInstance()->currentScreen;
     if(currentScreen == ScreenManager::HOME_SCREEN) {
         homeScreen->render();
@@ -72,6 +78,7 @@ void mouse(int button, int state, int wheel, int direction, int x, int y) {
 
 
 int main(void) {
+    fpsController = new Frames();
     homeScreen = new HomeScreen(screenWidth, screenHeight);
     gameRunner = new GameRunner(screenWidth, screenHeight);
     gameOverScreen = new GameOverScreen(screenWidth, screenHeight);

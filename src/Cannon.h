@@ -16,6 +16,7 @@ public:
     Vector2 position;
     Vector2 direction;
     int ballCapacity;
+    int launchDelay = 200;
 
     Cannon(Vector2 _position, Vector2 _direction, int _ballCapacity) : position(_position), direction(_direction), ballCapacity(_ballCapacity) {
 
@@ -33,16 +34,16 @@ public:
 
     std::vector<Ball> getBalls() {
         std::vector<Ball> balls = {};
-        float spacing = 40.0f;
         for (int i = 0; i <= ballCapacity; i++) {
-            Vector2 displacement = direction * (spacing * i); // Calcula o deslocamento com base no índice da bolinha e na direção
-            balls.push_back(*new Ball(position + displacement, direction, 6, Color::YELLOW));
+            Ball ball = *new Ball(position + direction, direction, 6, Color::YELLOW);
+            ball.setLaunchFrameDelay(i*launchDelay);
+            balls.push_back(ball);
         }
         return balls;
     }
 
     void increaseCapacity() {
-        ballCapacity += 1;
+        ballCapacity++;
     }
 
 

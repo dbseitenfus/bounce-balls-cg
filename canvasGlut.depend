@@ -280,7 +280,7 @@
 1193164156 c:\users\daniel\documents\github\bounce-balls-cg\src\relogio.h
 	"gl_canvas2d.h"
 
-1715023741 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
+1715032640 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
 	<GL/glut.h>
 	<GL/freeglut_ext.h>
 	"gl_canvas2d.h"
@@ -288,7 +288,10 @@
 	"Vector2.h"
 	"ScreenManager.h"
 	"HomeScreen.h"
+	"GameOverScreen.h"
+	"Frames.h"
 	<string>
+	<iostream>
 
 1715020878 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
 	"Color.h"
@@ -301,9 +304,11 @@
 
 1715017240 c:\users\daniel\documents\github\bounce-balls-cg\src\color.h
 
-1714911040 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
+1715031105 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
+	"Frames.h"
+	<iostream>
 
-1714916681 c:\users\daniel\documents\github\bounce-balls-cg\src\cannon.h
+1715031662 c:\users\daniel\documents\github\bounce-balls-cg\src\cannon.h
 	"Color.h"
 	"Vector2.h"
 	"Square.h"
@@ -326,7 +331,7 @@
 	<math.h>
 	<stdio.h>
 
-1714896765 c:\users\daniel\documents\github\bounce-balls-cg\src\screenmanager.h
+1715024261 c:\users\daniel\documents\github\bounce-balls-cg\src\screenmanager.h
 
 1714791563 c:\users\daniel\documents\github\bounce-balls-cg\src\homescreen.h
 	"ButtonManager.h"
@@ -365,13 +370,14 @@
 	"Ball.h"
 	"Vector2.h"
 
-1715023752 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+1715027152 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
 	"Cannon.h"
 	"Ball.h"
 	"Collider.h"
 	"Vector2.h"
 	"Square.h"
 	"Phase.h"
+	"ScreenManager.h"
 	<vector>
 	<iostream>
 
@@ -379,7 +385,13 @@
 	"Ball.h"
 	"Vector2.h"
 
-1715022518 c:\users\daniel\documents\github\bounce-balls-cg\src\phase.h
+1715030902 c:\users\daniel\documents\github\bounce-balls-cg\src\phase.h
 	<vector>
 	"Collider.h"
+
+1715024219 c:\users\daniel\documents\github\bounce-balls-cg\src\gameoverscreen.h
+
+1715030528 c:\users\daniel\documents\github\bounce-balls-cg\src\frames.h
+	<stdio.h>
+	<time.h>
 
