@@ -23,17 +23,19 @@ public:
     }
 
     Phase(int screenWidth) {
-        ballVelocity = 0.1;
+        ballVelocity = 300;
         int squareSize = 50;
-        //int numberSquares = screenWidth/squareSize;
-        int numberSquares = 1;
+        int numberSquares = screenWidth/squareSize;
+        //int numberSquares = 1;
         int numberPhases = 5;
         for(int i=0; i<numberPhases; i++) {
             int posX = 0;
             vector<Collider*> row = {};
+            int value = 4;
             for(int j=0; j<numberSquares; j++) {
                 posX = squareSize*j;
-                row.push_back(new Square(posX, 0, squareSize, Color::RED, Color::WHITE, 2));
+                row.push_back(new Square(posX, 0, squareSize, Color::RED, Color::WHITE, value));
+                value+=2;
             }
             colliders.push_back(row);
         }
