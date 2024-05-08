@@ -39,7 +39,7 @@ public:
         Vector2 position;
         position.x = width/2;
         position.y = height/2;
-        for(int i=0; i<200; i++) {
+        for(int i=0; i<150; i++) {
             Vector2 direction;
             direction.x = (rand() % 200)-100;
             direction.y = (rand() % 200)-100;
@@ -71,29 +71,10 @@ public:
             Line *line = edges[i];
             if(line->isCollided(*ball)) {
                 line->calculateNormal();
-                changeBallDirection(line->getNormal(), ball, line->isCollidedIntoACorner());
+                ball->changeDirection(line->getNormal(), line->isCollidedIntoACorner());
                 return;
             }
         }
-    }
-
-    void changeBallDirection(Vector2 normalCollision, Ball *ball, bool collidedIntoACorner) {
-        if(collidedIntoACorner) {
-            // Calcula o ângulo entre a direção atual da bola e a normal da linha de colisão
-            float angle = atan2(ball->direction.y, ball->direction.x) - atan2(normalCollision.y, normalCollision.x);
-
-            // Reflete a direção da bola em relação à normal da linha de colisão
-            angle = -angle; // Inverte o ângulo
-            Vector2 reflectedDirection(cos(angle), sin(angle)); // Calcula a nova direção
-
-            ball->direction = reflectedDirection; // Atualiza a direção da bola
-        } else {
-            float dotProduct = ball->direction.dot(normalCollision);
-            Vector2 reflection = ball->direction - (normalCollision * (2 * dotProduct));
-            ball->direction = reflection;
-            ball->direction.normalize();
-        }
-
     }
 
     void centralizeImage(Image *image, int x1, int y1, int x2, int y2, int topMargin, int leftMargin, int rightMargin, int bottomMargin) {
@@ -131,13 +112,6 @@ public:
 
     void onMouseUpdated(int mx, int my, int state) {
         buttonManager->onMouseUpdated(mx, my, state);
-
-        /*for(int i=0; i<balls.size(); i++) {
-            Ball *ball = balls[i];
-          //  ball->render();
-            ball->updatePosition();
-            checkCollisions(ball);
-        }*/
     }
 
 };
