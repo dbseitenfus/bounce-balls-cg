@@ -52,6 +52,25 @@ public:
         return (1.0/Frames::fps)*velocity;
     }
 
+    void changeDirection(Vector2 normalCollision, bool collidedIntoACorner) {
+        if(collidedIntoACorner) {
+            // Calcula o ângulo entre a direção atual da bola e a normal da linha de colisão
+            float angle = atan2(direction.y, direction.x) - atan2(normalCollision.y, normalCollision.x);
+
+            // Reflete a direção da bola em relação à normal da linha de colisão
+            angle = -angle; // Inverte o ângulo
+            Vector2 reflectedDirection(cos(angle), sin(angle)); // Calcula a nova direção
+
+            direction = reflectedDirection; // Atualiza a direção da bola
+        } else {
+            float dotProduct = direction.dot(normalCollision);
+            Vector2 reflection = direction - (normalCollision * (2 * dotProduct));
+            direction = reflection;
+            direction.normalize();
+        }
+
+    }
+
 };
 
 #endif // BALL_H_INCLUDED

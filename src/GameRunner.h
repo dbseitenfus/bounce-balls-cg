@@ -141,7 +141,7 @@ public:
             Collider *collider = colliders[i];
             if(collider->isCollided(*ball)) {
                 collider->calculateNormal();
-                changeBallDirection(collider->getNormal(), ball, collider->isCollidedIntoACorner());
+                ball->changeDirection(collider->getNormal(), collider->isCollidedIntoACorner());
                 if(!isColliderAlive(collider)) {
                     removeCollider(i);
                 }
@@ -153,7 +153,7 @@ public:
             Collider *collider = edges[i];
             if(collider->isCollided(*ball)) {
                 collider->calculateNormal();
-                changeBallDirection(collider->getNormal(), ball, collider->isCollidedIntoACorner());
+                ball->changeDirection(collider->getNormal(), collider->isCollidedIntoACorner());
                 return;
             }
         }
@@ -185,25 +185,6 @@ public:
 
     void removeCollider(int index) {
         colliders.erase(colliders.begin() + index);
-    }
-
-    void changeBallDirection(Vector2 normalCollision, Ball *ball, bool collidedIntoACorner) {
-        if(collidedIntoACorner) {
-            // Calcula o ângulo entre a direção atual da bola e a normal da linha de colisão
-            float angle = atan2(ball->direction.y, ball->direction.x) - atan2(normalCollision.y, normalCollision.x);
-
-            // Reflete a direção da bola em relação à normal da linha de colisão
-            angle = -angle; // Inverte o ângulo
-            Vector2 reflectedDirection(cos(angle), sin(angle)); // Calcula a nova direção
-
-            ball->direction = reflectedDirection; // Atualiza a direção da bola
-        } else {
-            float dotProduct = ball->direction.dot(normalCollision);
-            Vector2 reflection = ball->direction - (normalCollision * (2 * dotProduct));
-            ball->direction = reflection;
-            ball->direction.normalize();
-        }
-
     }
 
     void onMouseUpdated(int mx, int my, int state) {
