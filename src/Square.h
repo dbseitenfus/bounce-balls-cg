@@ -29,6 +29,14 @@ public:
         collidedLineIndex = 0;
     }
 
+    Square(int x, int y, int _size, int _value) : value(_value), size(_size) {
+        text = new Text();
+        generateLines(x, y, size);
+        generateText();
+        generateBackgroundColor();
+        collidedLineIndex = 0;
+    }
+
     void generateLines(int x, int y, int size) {
         x1 = x;
         y1 = y;
