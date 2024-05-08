@@ -59,6 +59,11 @@ public:
 
     Color() {}
 
+
+    static Color getRandomColor() {
+        return Color((rand()%255)/255.0, (rand()%255)/255.0, rand()%255/255.0);
+    }
+
 };
 
 /** Basic Colors */
