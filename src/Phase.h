@@ -17,9 +17,8 @@ public:
     vector<vector<Collider*>> colliders;
     float ballVelocity;
 
-
     Phase(vector<vector<Collider*>> _colliders) : colliders(_colliders) {
-        ballVelocity = 0.1;
+        ballVelocity = 300;
     }
 
     Phase(int screenWidth) {
@@ -39,6 +38,39 @@ public:
             }
             colliders.push_back(row);
         }
+    }
+
+    static Phase* getPhase1() {
+        int squareSize = 50;
+        vector<vector<Collider*>> colliders;
+        vector<Collider*> line1 = {};
+        for(int i=3; i<11; i++) {
+            line1.push_back(new Square(i*squareSize, 0, squareSize, 10));
+        }
+
+        vector<Collider*> line2 = {};
+        line2.push_back(new Square(150, 0, squareSize, 10));
+        line2.push_back(new Square(300, 0, squareSize, 20));
+        line2.push_back(new Square(350, 0, squareSize, 20));
+        line2.push_back(new Square(500, 0, squareSize, 10));
+
+        vector<Collider*> line3 = {};
+        line3.push_back(new Square(150, 0, squareSize, 10));
+        line3.push_back(new Square(300, 0, squareSize, 20));
+        line3.push_back(new Square(350, 0, squareSize, 20));
+        line3.push_back(new Square(500, 0, squareSize, 10));
+
+        vector<Collider*> line4 = {};
+        for(int i=3; i<11; i++) {
+            line4.push_back(new Square(i*squareSize, 0, squareSize, 10));
+        }
+
+        colliders.push_back(line1);
+        colliders.push_back(line2);
+        colliders.push_back(line3);
+        colliders.push_back(line4);
+
+        return new Phase(colliders);
     }
 
 };
