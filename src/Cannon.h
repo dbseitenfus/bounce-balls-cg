@@ -32,10 +32,10 @@ public:
         direction = position.direction(Vector2(mouseX, mouseY));
     }
 
-    std::vector<Ball> getBalls() {
+    std::vector<Ball> getBalls(int ballVelocity) {
         std::vector<Ball> balls = {};
         for (int i = 0; i <= ballCapacity; i++) {
-            Ball ball = *new Ball(position + direction, direction, 6, Color::YELLOW);
+            Ball ball = *new Ball(position + direction, direction, 6, Color::YELLOW, ballVelocity);
             ball.setLaunchFrameDelay(i*launchDelay);
             balls.push_back(ball);
         }

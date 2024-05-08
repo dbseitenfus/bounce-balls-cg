@@ -110,7 +110,7 @@ public:
 
     void fire() {
         turnStarted = true;
-        vector<Ball> newBalls = cannon->getBalls();
+        vector<Ball> newBalls = cannon->getBalls(phase->ballVelocity);
         for(int i=0; i<newBalls.size(); i++) {
             balls.push_back(newBalls[i]);
         }
@@ -131,7 +131,7 @@ public:
                 return;
             }
 
-            ball->updatePosition(phase->ballVelocity);
+            ball->updatePosition();
             checkCollisions(ball);
         }
     }

@@ -15,7 +15,14 @@ public:
     int launchFrameDelay = 0;
     int launchFrameDelayCount = 0;
 
+    float velocity;
+
+    Ball(Vector2 _position, Vector2 _direction, int _radius, Color _backgroundColor, float _velocity) : position(_position), direction(_direction), radius(_radius), backgroundColor(_backgroundColor), velocity(_velocity) {
+        direction.normalize();
+    }
+
     Ball(Vector2 _position, Vector2 _direction, int _radius, Color _backgroundColor) : position(_position), direction(_direction), radius(_radius), backgroundColor(_backgroundColor) {
+        velocity = 300;
         direction.normalize();
     }
 
@@ -31,7 +38,7 @@ public:
     }
 
 
-    void updatePosition(float velocity) {
+    void updatePosition() {
         float normalizedVelocity = getNormalizedVelocity(velocity);
         if(launchFrameDelayCount == launchFrameDelay) {
             position.x += direction.x * normalizedVelocity;
