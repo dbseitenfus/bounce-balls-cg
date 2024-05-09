@@ -102,6 +102,7 @@ public:
     void decreaseValue() override {
         value -= 1;
         generateText();
+        generateBackgroundColor();
     }
 
     int getValue() override {
