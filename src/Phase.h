@@ -17,6 +17,10 @@ public:
     vector<vector<Collider*>> colliders;
     float ballVelocity;
 
+    Phase() {
+
+    }
+
     Phase(vector<vector<Collider*>> _colliders) : colliders(_colliders) {
         ballVelocity = 300;
     }
@@ -70,6 +74,67 @@ public:
         colliders.push_back(line3);
         colliders.push_back(line4);
 
+        return new Phase(colliders);
+    }
+
+    static Phase* getPhase2() {
+        int squareSize = 50;
+        vector<vector<Collider*>> colliders;
+        vector<Collider*> line1 = {};
+        line1.push_back(new Square(50, 0, squareSize, 10));
+        line1.push_back(new Square(100, 0, squareSize, 10));
+        line1.push_back(new Square(150, 0, squareSize, 10));
+        line1.push_back(new Square(200, 0, squareSize, 10));
+        line1.push_back(new Square(250, 0, squareSize, 10));
+        line1.push_back(new Square(300, 0, squareSize, 20));
+        line1.push_back(new Square(350, 0, squareSize, 20));
+        line1.push_back(new Square(400, 0, squareSize, 10));
+        line1.push_back(new Square(450, 0, squareSize, 10));
+        line1.push_back(new Square(500, 0, squareSize, 10));
+        line1.push_back(new Square(550, 0, squareSize, 10));
+        line1.push_back(new Square(600, 0, squareSize, 10));
+        line1.push_back(new Square(650, 0, squareSize, 10));
+
+        vector<Collider*> line2 = {};
+
+        vector<Collider*> line3;
+        line3.push_back(new Square(50, 0, squareSize, 10));
+        line3.push_back(new Square(100, 0, squareSize, 10));
+        line3.push_back(new Square(150, 0, squareSize, 10));
+        line3.push_back(new Square(200, 0, squareSize, 10));
+        line3.push_back(new Square(250, 0, squareSize, 10));
+        line3.push_back(new Square(300, 0, squareSize, 20));
+        line3.push_back(new Square(350, 0, squareSize, 20));
+        line3.push_back(new Square(400, 0, squareSize, 10));
+        line3.push_back(new Square(450, 0, squareSize, 10));
+        line3.push_back(new Square(500, 0, squareSize, 10));
+        line3.push_back(new Square(550, 0, squareSize, 10));
+        line3.push_back(new Square(600, 0, squareSize, 10));
+        line3.push_back(new Square(650, 0, squareSize, 10));
+
+        vector<Collider*> line4 = {};
+
+        vector<Collider*> line5;
+        line5.push_back(new Square(50, 0, squareSize, 10));
+        line5.push_back(new Square(100, 0, squareSize, 10));
+        line5.push_back(new Square(150, 0, squareSize, 10));
+        line5.push_back(new Square(200, 0, squareSize, 10));
+        line5.push_back(new Square(250, 0, squareSize, 10));
+        line5.push_back(new Square(300, 0, squareSize, 20));
+        line5.push_back(new Square(350, 0, squareSize, 20));
+        line5.push_back(new Square(400, 0, squareSize, 10));
+        line5.push_back(new Square(450, 0, squareSize, 10));
+        line5.push_back(new Square(500, 0, squareSize, 10));
+        line5.push_back(new Square(550, 0, squareSize, 10));
+        line5.push_back(new Square(600, 0, squareSize, 10));
+        line5.push_back(new Square(650, 0, squareSize, 10));
+
+
+        colliders.push_back(line1);
+        colliders.push_back(line2);
+        colliders.push_back(line3);
+        colliders.push_back(line4);
+        colliders.push_back(line5);
         return new Phase(colliders);
     }
 

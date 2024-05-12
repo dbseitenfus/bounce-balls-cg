@@ -19,11 +19,11 @@ Cannon *cannon;
 vector<Collider*> colliders;
 vector<Collider*> edges;
 vector<Ball> balls;
-Phase *phase;
+vector<Phase*> phases;
 int screenWidth, screenHeight;
 int turnIndex;
+int phaseIndex;
 bool turnStarted;
-
 Color backgroundColor = Color::getBackgroundColor();
 
 public:
@@ -31,16 +31,21 @@ public:
         balls = {};
         turnIndex = 0;
         turnStarted = false;
-        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 3);
+        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 1);
         createEdges();
-
-        phase = new Phase(screenWidth);
+        loadPhases();
         loadPhaseTurn(turnIndex);
     }
 
+    void loadPhases() {
+        phaseIndex = 0;
+        phases.push_back(Phase::getPhase1());
+        phases.push_back(Phase::getPhase2());
+    }
+
     void loadPhaseTurn(int turn) {
-        if(turn > phase->colliders.size()-1) return;
-        vector<Collider*> phaseCollider = phase->colliders[turn];
+        if(turn > phases[phaseIndex]->colliders.size()-1) return;
+        vector<Collider*> phaseCollider = phases[phaseIndex]->colliders[turn];
         for(int i=0; i<phaseCollider.size(); i++) {
             Collider *collider = phaseCollider[i];
             collider->setPositionY(screenHeight-collider->getSize());
@@ -49,12 +54,27 @@ public:
     }
 
     void nextTurn() {
+        if(isPhaseFinished()) {
+            nextPhase();
+            return;
+        }
+
         turnIndex += 1;
         for(int i=0; i<colliders.size(); i++) {
             Vector2 position = colliders[i]->getPosition();
             position.y -= colliders[i]->getSize();
             colliders[i]->setPosition(position);
         }
+        loadPhaseTurn(turnIndex);
+    }
+
+    void nextPhase() {
+        if(phaseIndex+1==phases.size()) {
+            ScreenManager::getInstance()->setScreen(ScreenManager::HOME_SCREEN);
+            return;
+        }
+        turnIndex = 0;
+        phaseIndex++;
         loadPhaseTurn(turnIndex);
     }
 
@@ -110,7 +130,7 @@ public:
 
     void fire() {
         turnStarted = true;
-        vector<Ball> newBalls = cannon->getBalls(phase->ballVelocity);
+        vector<Ball> newBalls = cannon->getBalls(phases[phaseIndex]->ballVelocity);
         for(int i=0; i<newBalls.size(); i++) {
             balls.push_back(newBalls[i]);
         }
@@ -193,6 +213,10 @@ public:
         if(state == 0) {
             if(isReadyToFire()) fire();
         }
+    }
+
+    bool isPhaseFinished() {
+        return colliders.size() == 0;
     }
 
 };
