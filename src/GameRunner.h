@@ -6,7 +6,7 @@
 #include "Collider.h"
 #include "Vector2.h"
 #include "Square.h"
-#include "Phase.h"
+#include "Level.h"
 #include "ScreenManager.h"
 #include "ExplosionAnimation.h"
 #include <vector>
@@ -20,10 +20,10 @@ Cannon *cannon;
 vector<Collider*> colliders;
 vector<Collider*> edges;
 vector<Ball> balls;
-vector<Phase*> phases;
+vector<Level*> levels;
 int screenWidth, screenHeight;
 int turnIndex;
-int phaseIndex;
+int levelIndex;
 bool turnStarted;
 Color backgroundColor = Color::getBackgroundColor();
 ExplosionAnimation *explosionAnimation;
@@ -34,31 +34,31 @@ public:
         turnIndex = 0;
         explosionAnimation = new ExplosionAnimation();
         turnStarted = false;
-        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 1);
+        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 10);
         createEdges();
-        loadPhases();
-        loadPhaseTurn(turnIndex);
+        loadLevels();
+        loadLevelTurn(turnIndex);
     }
 
-    void loadPhases() {
-        phaseIndex = 0;
-        phases.push_back(Phase::getPhase1());
-        phases.push_back(Phase::getPhase2());
+    void loadLevels() {
+        levelIndex = 0;
+        levels.push_back(Level::getLevel1());
+        levels.push_back(Level::getLevel2());
     }
 
-    void loadPhaseTurn(int turn) {
-        if(turn > phases[phaseIndex]->colliders.size()-1) return;
-        vector<Collider*> phaseCollider = phases[phaseIndex]->colliders[turn];
-        for(int i=0; i<phaseCollider.size(); i++) {
-            Collider *collider = phaseCollider[i];
+    void loadLevelTurn(int turn) {
+        if(turn > levels[levelIndex]->colliders.size()-1) return;
+        vector<Collider*> levelCollider = levels[levelIndex]->colliders[turn];
+        for(int i=0; i<levelCollider.size(); i++) {
+            Collider *collider = levelCollider[i];
             collider->setPositionY(screenHeight-collider->getSize());
             colliders.push_back(collider);
         }
     }
 
     void nextTurn() {
-        if(isPhaseFinished()) {
-            nextPhase();
+        if(isLevelFinished()) {
+            nextLevel();
             return;
         }
 
@@ -68,17 +68,17 @@ public:
             position.y -= colliders[i]->getSize();
             colliders[i]->setPosition(position);
         }
-        loadPhaseTurn(turnIndex);
+        loadLevelTurn(turnIndex);
     }
 
-    void nextPhase() {
-        if(phaseIndex+1==phases.size()) {
+    void nextLevel() {
+        if(levelIndex+1==levels.size()) {
             ScreenManager::getInstance()->setScreen(ScreenManager::HOME_SCREEN);
             return;
         }
         turnIndex = 0;
-        phaseIndex++;
-        loadPhaseTurn(turnIndex);
+        levelIndex++;
+        loadLevelTurn(turnIndex);
     }
 
     void createEdges() {
@@ -135,7 +135,7 @@ public:
 
     void fire() {
         turnStarted = true;
-        vector<Ball> newBalls = cannon->getBalls(phases[phaseIndex]->ballVelocity);
+        vector<Ball> newBalls = cannon->getBalls(levels[levelIndex]->ballVelocity);
         for(int i=0; i<newBalls.size(); i++) {
             balls.push_back(newBalls[i]);
         }
@@ -226,7 +226,7 @@ public:
         }
     }
 
-    bool isPhaseFinished() {
+    bool isLevelFinished() {
         return colliders.size() == 0;
     }
 

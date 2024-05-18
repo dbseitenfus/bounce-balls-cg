@@ -11,21 +11,21 @@ using namespace std;
     As posições dos colisores são iniciadas nessa classe apenas com sua posição x, pois a posição x é alterada conforme o turno da partida.
 */
 
-class Phase {
+class Level {
 
 public:
     vector<vector<Collider*>> colliders;
     float ballVelocity;
 
-    Phase() {
+    Level() {
 
     }
 
-    Phase(vector<vector<Collider*>> _colliders) : colliders(_colliders) {
+    Level(vector<vector<Collider*>> _colliders) : colliders(_colliders) {
         ballVelocity = 300;
     }
 
-    Phase(int screenWidth) {
+    Level(int screenWidth) {
         ballVelocity = 300;
         int squareSize = 50;
         int numberSquares = screenWidth/squareSize;
@@ -44,7 +44,7 @@ public:
         }
     }
 
-    static Phase* getPhase1() {
+    static Level* getLevel1() {
         int squareSize = 50;
         vector<vector<Collider*>> colliders;
         vector<Collider*> line1 = {};
@@ -74,10 +74,10 @@ public:
         colliders.push_back(line3);
         colliders.push_back(line4);
 
-        return new Phase(colliders);
+        return new Level(colliders);
     }
 
-    static Phase* getPhase2() {
+    static Level* getLevel2() {
         int squareSize = 50;
         vector<vector<Collider*>> colliders;
         vector<Collider*> line1 = {};
@@ -135,7 +135,7 @@ public:
         colliders.push_back(line3);
         colliders.push_back(line4);
         colliders.push_back(line5);
-        return new Phase(colliders);
+        return new Level(colliders);
     }
 
 };
