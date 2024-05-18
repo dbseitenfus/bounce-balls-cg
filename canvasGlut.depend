@@ -280,7 +280,7 @@
 1193164156 c:\users\daniel\documents\github\bounce-balls-cg\src\relogio.h
 	"gl_canvas2d.h"
 
-1715198406 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
+1715541890 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
 	<GL/glut.h>
 	<GL/freeglut_ext.h>
 	"gl_canvas2d.h"
@@ -373,7 +373,7 @@
 	"Ball.h"
 	"Vector2.h"
 
-1715540971 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+1716051208 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
 	"Cannon.h"
 	"Ball.h"
 	"Collider.h"
@@ -381,6 +381,7 @@
 	"Square.h"
 	"Phase.h"
 	"ScreenManager.h"
+	"ExplosionAnimation.h"
 	<vector>
 	<iostream>
 
@@ -397,4 +398,9 @@
 1715030528 c:\users\daniel\documents\github\bounce-balls-cg\src\frames.h
 	<stdio.h>
 	<time.h>
+
+1715544806 c:\users\daniel\documents\github\bounce-balls-cg\src\explosionanimation.h
+	<vector>
+	"Ball.h"
+	"Vector2.h"
 
