@@ -53,9 +53,9 @@
 		<Unit filename="src/HomeScreen.h" />
 		<Unit filename="src/Image.h" />
 		<Unit filename="src/ImageManager.h" />
+		<Unit filename="src/Level.h" />
 		<Unit filename="src/Line.h" />
 		<Unit filename="src/Math.h" />
-		<Unit filename="src/Phase.h" />
 		<Unit filename="src/ScreenManager.h" />
 		<Unit filename="src/Square.h" />
 		<Unit filename="src/Text.h" />

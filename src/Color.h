@@ -26,6 +26,7 @@ public:
     static const Color TOMATO;
     static const Color AMERICAN_PURPLE;
     static const Color DEEP_SPACE_SPARKLE;
+    static const Color HEADER_BACKGROUND;
 
     float r, g, b, alpha;
 
@@ -85,5 +86,8 @@ const Color Color::AMERICAN_PURPLE(0.258823529, 0.137254902, 0.262745098);
 
 /** Background Color*/
 const Color Color::DEEP_SPACE_SPARKLE(0.239215686, 0.407843137, 0.407843137);
+
+/** Game Header Color*/
+const Color Color::HEADER_BACKGROUND(0.0392156862745098, 0.3607843137254902, 0.35294117647058826);
 
 #endif // COLOR_H_INCLUDED

@@ -15,18 +15,17 @@ class Level {
 
 public:
     vector<vector<Collider*>> colliders;
-    float ballVelocity;
+    float ballVelocity = 500;
 
     Level() {
 
     }
 
     Level(vector<vector<Collider*>> _colliders) : colliders(_colliders) {
-        ballVelocity = 300;
+
     }
 
     Level(int screenWidth) {
-        ballVelocity = 300;
         int squareSize = 50;
         int numberSquares = screenWidth/squareSize;
         //int numberSquares = 1;
@@ -86,9 +85,9 @@ public:
         line1.push_back(new Square(150, 0, squareSize, 10));
         line1.push_back(new Square(200, 0, squareSize, 10));
         line1.push_back(new Square(250, 0, squareSize, 10));
-        line1.push_back(new Square(300, 0, squareSize, 20));
+        line1.push_back(new Square(300, 0, squareSize, 30));
         line1.push_back(new Square(350, 0, squareSize, 20));
-        line1.push_back(new Square(400, 0, squareSize, 10));
+        line1.push_back(new Square(400, 0, squareSize, 30));
         line1.push_back(new Square(450, 0, squareSize, 10));
         line1.push_back(new Square(500, 0, squareSize, 10));
         line1.push_back(new Square(550, 0, squareSize, 10));
@@ -102,9 +101,9 @@ public:
         line3.push_back(new Square(100, 0, squareSize, 10));
         line3.push_back(new Square(150, 0, squareSize, 10));
         line3.push_back(new Square(200, 0, squareSize, 10));
-        line3.push_back(new Square(250, 0, squareSize, 10));
+        line3.push_back(new Square(250, 0, squareSize, 50));
         line3.push_back(new Square(300, 0, squareSize, 20));
-        line3.push_back(new Square(350, 0, squareSize, 20));
+        line3.push_back(new Square(350, 0, squareSize, 50));
         line3.push_back(new Square(400, 0, squareSize, 10));
         line3.push_back(new Square(450, 0, squareSize, 10));
         line3.push_back(new Square(500, 0, squareSize, 10));
@@ -119,9 +118,9 @@ public:
         line5.push_back(new Square(100, 0, squareSize, 10));
         line5.push_back(new Square(150, 0, squareSize, 10));
         line5.push_back(new Square(200, 0, squareSize, 10));
-        line5.push_back(new Square(250, 0, squareSize, 10));
+        line5.push_back(new Square(250, 0, squareSize, 70));
         line5.push_back(new Square(300, 0, squareSize, 20));
-        line5.push_back(new Square(350, 0, squareSize, 20));
+        line5.push_back(new Square(350, 0, squareSize, 70));
         line5.push_back(new Square(400, 0, squareSize, 10));
         line5.push_back(new Square(450, 0, squareSize, 10));
         line5.push_back(new Square(500, 0, squareSize, 10));

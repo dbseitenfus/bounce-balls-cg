@@ -16,25 +16,28 @@ using namespace std;
 
 class GameRunner {
 
-Cannon *cannon;
 vector<Collider*> colliders;
 vector<Collider*> edges;
 vector<Ball> balls;
 vector<Level*> levels;
-int screenWidth, screenHeight;
+Cannon *cannon;
+int screenWidth, screenHeight, headerHeight;
 int turnIndex;
 int levelIndex;
 bool turnStarted;
-Color backgroundColor = Color::getBackgroundColor();
 ExplosionAnimation *explosionAnimation;
+
+Color backgroundColor = Color::getBackgroundColor();
+Color headerBackground = Color::HEADER_BACKGROUND;
 
 public:
     GameRunner(int _screenWidth, int _screenHeight) : screenWidth(_screenWidth), screenHeight(_screenHeight) {
         balls = {};
         turnIndex = 0;
+        headerHeight = 100;
         explosionAnimation = new ExplosionAnimation();
         turnStarted = false;
-        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 10);
+        cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 0);
         createEdges();
         loadLevels();
         loadLevelTurn(turnIndex);
@@ -42,7 +45,7 @@ public:
 
     void loadLevels() {
         levelIndex = 0;
-        levels.push_back(Level::getLevel1());
+        levels.push_back(Level::getLevel2());
         levels.push_back(Level::getLevel2());
     }
 
@@ -51,7 +54,7 @@ public:
         vector<Collider*> levelCollider = levels[levelIndex]->colliders[turn];
         for(int i=0; i<levelCollider.size(); i++) {
             Collider *collider = levelCollider[i];
-            collider->setPositionY(screenHeight-collider->getSize());
+            collider->setPositionY(screenHeight-headerHeight-collider->getSize());
             colliders.push_back(collider);
         }
     }
@@ -84,8 +87,8 @@ public:
     void createEdges() {
         int x = 0, y = 0;
         Vector2 p0 = *new Vector2(x, y);
-        Vector2 p1 = *new Vector2(x, y+screenHeight);
-        Vector2 p2 = *new Vector2(x+screenWidth, y+screenHeight);
+        Vector2 p1 = *new Vector2(x, y+screenHeight-headerHeight);
+        Vector2 p2 = *new Vector2(x+screenWidth, y+screenHeight-headerHeight);
         Vector2 p3 = *new Vector2(x+screenWidth, y);
         Line *line1 = new Line(p0, p1);
         Line *line2 = new Line(p1, p2);
@@ -96,6 +99,9 @@ public:
     }
 
     void render() {
+
+        renderHeader();
+
         if(isGameOver()) {
             clearRenderables();
             ScreenManager::getInstance()->setScreen(ScreenManager::GAME_OVER_SCREEN);
@@ -114,6 +120,26 @@ public:
         }
 
         explosionAnimation->render();
+    }
+
+    void renderHeader() {
+        headerBackground.render();
+        CV::rectFill(0, screenHeight-headerHeight, screenWidth, screenHeight);
+        renderLevelText();
+    }
+
+    //TODO: Otimizar
+    void renderLevelText() {
+        CV::color(1,1,1);
+        string levelText = "Level: " + to_string(levelIndex + 1) + " / " + to_string(levels.size());
+        CV::text(30, screenHeight - headerHeight / 2, levelText.c_str());
+
+        string fpsText = "FPS: " + to_string((int) Frames::fps);
+        CV::text(30, screenHeight - headerHeight / 2 - 30, fpsText.c_str());
+
+        int numberOfBalls = balls.size() == 0 ? cannon->ballCapacity+1 : balls.size();
+        string numberOfBallsText = "Qt. bolinhas: " + to_string(numberOfBalls);
+        CV::text(screenWidth - 200, screenHeight - headerHeight / 2 - 30, numberOfBallsText.c_str());
     }
 
     void clearRenderables() {
