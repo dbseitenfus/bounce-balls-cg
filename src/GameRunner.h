@@ -8,6 +8,7 @@
 #include "Square.h"
 #include "Phase.h"
 #include "ScreenManager.h"
+#include "ExplosionAnimation.h"
 #include <vector>
 #include <iostream>
 
@@ -25,11 +26,13 @@ int turnIndex;
 int phaseIndex;
 bool turnStarted;
 Color backgroundColor = Color::getBackgroundColor();
+ExplosionAnimation *explosionAnimation;
 
 public:
     GameRunner(int _screenWidth, int _screenHeight) : screenWidth(_screenWidth), screenHeight(_screenHeight) {
         balls = {};
         turnIndex = 0;
+        explosionAnimation = new ExplosionAnimation();
         turnStarted = false;
         cannon = new Cannon(Vector2(screenWidth/2, 0), Vector2(0,0), 1);
         createEdges();
@@ -109,6 +112,8 @@ public:
             turnStarted = false;
             nextTurn();
         }
+
+        explosionAnimation->render();
     }
 
     void clearRenderables() {
@@ -204,7 +209,13 @@ public:
     }
 
     void removeCollider(int index) {
+        startExplosionAnimation(colliders[index]->getPosition());
         colliders.erase(colliders.begin() + index);
+    }
+
+    void startExplosionAnimation(Vector2 position) {
+        explosionAnimation->setPosition(position);
+        explosionAnimation->startAnimation();
     }
 
     void onMouseUpdated(int mx, int my, int state) {
