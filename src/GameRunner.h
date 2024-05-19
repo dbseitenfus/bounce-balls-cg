@@ -45,7 +45,7 @@ public:
 
     void loadLevels() {
         levelIndex = 0;
-        levels.push_back(Level::getLevel2());
+        levels.push_back(Level::getLevel1());
         levels.push_back(Level::getLevel2());
     }
 
