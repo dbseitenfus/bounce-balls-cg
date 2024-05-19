@@ -5,19 +5,22 @@ TODO-DO:
     - Verificar colisão entre square-ball em quinas, em alguns momentos a bola colide centenas de vezes
     - Criar superclasse SCREEN pra evitar duplicação de código
     - Modificar o delay de lançamento de frame para tempo
+    - Melhorar gerenciamento de fases e turnos no GameRunner
 
 - Extras:
-    - Tela inicial
-    - Tela de game over
+    - Tela inicial (bonitinha, com efeitos :)))
+    - Tela e detecção de game over
+    - Efeito de explosão
+    - Multiplas fases (fase 1, 2, 3, 4, 5, 6)
+    - Interação/reflexão da bola com o canto dos quadrados
+    - Header
     - Estrutura de OO e padrões de projeto.
         - COLISÃO: Classe Collidable possui duas funções virtuais para detecção de colisão e geração do vetor normal para reflexão.
                     Collidable
                     /         \
-                  Line ---- Square\
+                  Line ---- Square
         - Screen Manager com design pattern Singleton para gerenciamento de telas.
         - Mediator para ..... ?
-
-    - Interação/reflexão da bola com o canto dos quadrados
 
 
 */
@@ -36,7 +39,7 @@ TODO-DO:
 
 using namespace std;
 
-int screenWidth = 750, screenHeight = 500;
+int screenWidth = 750, screenHeight = 750;
 HomeScreen *homeScreen;
 GameRunner *gameRunner;
 GameOverScreen *gameOverScreen;
