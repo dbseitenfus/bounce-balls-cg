@@ -51,6 +51,7 @@
 		<Unit filename="src/Color.h" />
 		<Unit filename="src/ExplosionAnimation.h" />
 		<Unit filename="src/Frames.h" />
+		<Unit filename="src/GameOverScreen.h" />
 		<Unit filename="src/GameRunner.h" />
 		<Unit filename="src/HomeScreen.h" />
 		<Unit filename="src/Image.h" />
