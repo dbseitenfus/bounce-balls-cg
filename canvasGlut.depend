@@ -320,7 +320,7 @@
 
 1186514978 c:\users\daniel\documents\github\bounce-balls-cg\src\vector.h
 
-1715020794 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
+1716857678 c:\users\daniel\documents\github\bounce-balls-cg\src\line.h
 	<vector>
 	"Collider.h"
 
@@ -364,7 +364,7 @@
 1712618500 c:\users\daniel\documents\github\bounce-balls-cg\src\image.h
 	"Bmp.h"
 
-1716147961 c:\users\daniel\documents\github\bounce-balls-cg\src\collisiondetector.h
+1716855750 c:\users\daniel\documents\github\bounce-balls-cg\src\collisiondetector.h
 	"Vector2.h"
 	"Ball.h"
 	"Line.h"
@@ -373,7 +373,7 @@
 	"Ball.h"
 	"Vector2.h"
 
-1716854420 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+1716856846 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
 	"Cannon.h"
 	"Ball.h"
 	"Collider.h"
