@@ -1,3 +1,8 @@
+/**
+ * @file Square.h
+ * @brief Define a classe Square que representa um quadrado colídivel no jogo.
+ */
+
 #ifndef SQUARE_H_INCLUDED
 #define SQUARE_H_INCLUDED
 
@@ -9,6 +14,10 @@
 #include <string>
 #include <iostream>
 
+/**
+ * @class Square
+ * @brief Representa um quadrado com propriedades como valor, cor de fundo e cor do texto.
+ */
 class Square : public Collider {
 
 public:
@@ -20,6 +29,7 @@ public:
     int collidedLineIndex;
     int x1, y1, x2, y2, size;
     int textPaddingLeft;
+
 
     Square(int x, int y, int _size, Color _backgroundColor, Color _textColor, int _value) : backgroundColor(_backgroundColor), textColor(_textColor), value(_value), size(_size) {
         text = new Text();
@@ -37,6 +47,12 @@ public:
         collidedLineIndex = 0;
     }
 
+    /**
+     * @brief Gera as linhas que compõem o quadrado.
+     * @param x A coordenada x do canto superior esquerdo do quadrado.
+     * @param y A coordenada y do canto superior esquerdo do quadrado.
+     * @param size O tamanho do quadrado.
+     */
     void generateLines(int x, int y, int size) {
         x1 = x;
         y1 = y;
@@ -54,6 +70,9 @@ public:
         lines[3] = new Line(p3, p0);
     }
 
+    /**
+     * @brief Renderiza o quadrado na tela.
+     */
     void render() {
         backgroundColor.render();
         CV::rectFill(x1, y1, x2, y2);
@@ -61,6 +80,9 @@ public:
         renderLines();
     }
 
+    /**
+     * @brief Renderiza as linhas do quadrado.
+     */
     void renderLines() {
         textColor.render();
         for(int i=0; i<4; i++) {
@@ -74,6 +96,11 @@ public:
         generateBackgroundColor();
     }
 
+     /**
+     * @brief Verifica se o quadrado colidiu com a bola.
+     * @param ball A bola com a qual verificar a colisão.
+     * @return true se houve colisão, false caso contrário.
+     */
     bool isCollided(Ball ball) override {
         for(int i=0; i<4; i++) {
             if(lines[i]->isCollided(ball)) {
@@ -85,49 +112,86 @@ public:
         return false;
     }
 
+    /**
+     * @brief Verifica se a colisão ocorreu em um canto do quadrado.
+     * @return true se a colisão foi em um canto, false caso contrário.
+     */
     bool isCollidedIntoACorner() override {
         return lines[collidedLineIndex]->isCollidedIntoACorner();
     }
 
+    /**
+     * @brief Calcula a normal da linha de colisão.
+     */
      void calculateNormal() {
         Line *line = lines[collidedLineIndex];
         line->calculateNormal();
     }
 
+    /**
+     * @brief Obtém a normal da linha de colisão.
+     * @return A normal da linha de colisão.
+     */
     Vector2 getNormal() {
         Line *line = lines[collidedLineIndex];
         return line->getNormal();
     }
 
+    /**
+     * @brief Decrementa o valor do quadrado.
+     */
     void decreaseValue() override {
         value -= 1;
         generateText();
         generateBackgroundColor();
     }
 
+    /**
+     * @brief Obtém o valor atual do quadrado.
+     * @return O valor atual do quadrado.
+     */
     int getValue() override {
         return value;
     }
 
+    /**
+     * @brief Define a posição do quadrado.
+     * @param _position A posição a ser definida.
+     */
     void setPosition(Vector2 _position) override {
         generateLines(_position.x, _position.y, size);
         generateText();
     }
 
+    /**
+     * @brief Define a posição vertical do quadrado.
+     * @param _y A coordenada y da nova posição.
+     */
     void setPositionY(float _y) override {
         generateLines(x1, _y, size);
         generateText();
     }
 
+    /**
+     * @brief Obtém a posição do quadrado.
+     * @return A posição atual do quadrado.
+     */
     Vector2 getPosition() override {
         return *new Vector2(x1, y1);
     }
 
+    /**
+     * @brief Obtém o tamanho do quadrado.
+     * @return O tamanho do quadrado.
+     */
     int getSize() override {
         return size;
     }
 
 private:
+    /**
+     * @brief Gera o texto associado ao valor do quadrado.
+     */
     void generateText() {
         text->generateTextByValue(value);
         text->color = Color::getBackgroundColor();
@@ -143,6 +207,9 @@ private:
         }
     }
 
+    /**
+     * @brief Gera a cor de fundo do quadrado com base em seu valor.
+     */
         void generateBackgroundColor() {
             if(value > 0 && value <= 10) {
                 backgroundColor = Color::MAGIC_MINT;
@@ -164,3 +231,4 @@ private:
 
 
 #endif // SQUARE_H_INCLUDED
+
