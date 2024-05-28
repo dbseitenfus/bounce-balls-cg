@@ -28,7 +28,7 @@ public:
     Vector2 position;
     Vector2 direction;
     int ballCapacity;
-    int launchDelay = 200;
+    float launchDelay = 100;
 
     /**
      * @brief Construtor da classe Cannon.
@@ -67,7 +67,7 @@ public:
         std::vector<Ball> balls = {};
         for (int i = 0; i <= ballCapacity; i++) {
             Ball ball = *new Ball(position + direction, direction, 6, Color::YELLOW, ballVelocity);
-            ball.setLaunchFrameDelay(i*launchDelay);
+            ball.setLaunchTimeDelay(i*launchDelay);
             balls.push_back(ball);
         }
         return balls;

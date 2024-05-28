@@ -280,7 +280,7 @@
 1193164156 c:\users\daniel\documents\github\bounce-balls-cg\src\relogio.h
 	"gl_canvas2d.h"
 
-1716148124 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
+1716859392 source:c:\users\daniel\documents\github\bounce-balls-cg\src\main.cpp
 	<GL/glut.h>
 	<GL/freeglut_ext.h>
 	"gl_canvas2d.h"
@@ -293,7 +293,7 @@
 	<string>
 	<iostream>
 
-1716854475 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
+1716858566 c:\users\daniel\documents\github\bounce-balls-cg\src\square.h
 	"Color.h"
 	"Vector2.h"
 	"Line.h"
@@ -304,11 +304,12 @@
 
 1716055248 c:\users\daniel\documents\github\bounce-balls-cg\src\color.h
 
-1716855102 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
+1716860496 c:\users\daniel\documents\github\bounce-balls-cg\src\ball.h
 	"Frames.h"
 	<iostream>
+	<chrono>
 
-1716855569 c:\users\daniel\documents\github\bounce-balls-cg\src\cannon.h
+1716860678 c:\users\daniel\documents\github\bounce-balls-cg\src\cannon.h
 	"Color.h"
 	"Vector2.h"
 	"Square.h"
@@ -331,9 +332,9 @@
 	<math.h>
 	<stdio.h>
 
-1715101869 c:\users\daniel\documents\github\bounce-balls-cg\src\screenmanager.h
+1716858683 c:\users\daniel\documents\github\bounce-balls-cg\src\screenmanager.h
 
-1716854905 c:\users\daniel\documents\github\bounce-balls-cg\src\homescreen.h
+1716859887 c:\users\daniel\documents\github\bounce-balls-cg\src\homescreen.h
 	"ButtonManager.h"
 	"ScreenManager.h"
 	"Image.h"
@@ -373,7 +374,7 @@
 	"Ball.h"
 	"Vector2.h"
 
-1716856846 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
+1716859250 c:\users\daniel\documents\github\bounce-balls-cg\src\gamerunner.h
 	"Cannon.h"
 	"Ball.h"
 	"Collider.h"
@@ -399,12 +400,12 @@
 	<stdio.h>
 	<time.h>
 
-1715544806 c:\users\daniel\documents\github\bounce-balls-cg\src\explosionanimation.h
+1716859881 c:\users\daniel\documents\github\bounce-balls-cg\src\explosionanimation.h
 	<vector>
 	"Ball.h"
 	"Vector2.h"
 
-1716148146 c:\users\daniel\documents\github\bounce-balls-cg\src\level.h
+1716859353 c:\users\daniel\documents\github\bounce-balls-cg\src\level.h
 	<vector>
 	"Collider.h"
 

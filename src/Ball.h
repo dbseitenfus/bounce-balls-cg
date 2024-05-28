@@ -11,6 +11,7 @@
 
 #include "Frames.h"
 #include <iostream>
+#include <chrono>
 
 
 /**
@@ -25,8 +26,8 @@ public:
     Vector2 position;
     Vector2 direction;
 
-    int launchFrameDelay = 0;
-    int launchFrameDelayCount = 0;
+    std::chrono::steady_clock::time_point startTime = std::chrono::steady_clock::now();
+    float launchTimeDelay = 0;
 
     float velocity;
     bool canCollide = true;
@@ -69,8 +70,8 @@ public:
      * @brief Define o atraso em frames para o lançamento da bola.
      * @param _launchFrameDelay Atraso em frames.
      */
-    void setLaunchFrameDelay(int _launchFrameDelay) {
-        launchFrameDelay = _launchFrameDelay;
+    void setLaunchTimeDelay(float _launchTimeDelay) {
+        launchTimeDelay = _launchTimeDelay;
     }
 
     /**
@@ -78,11 +79,12 @@ public:
      */
     void updatePosition() {
         float normalizedVelocity = getNormalizedVelocity(velocity);
-        if(launchFrameDelayCount == launchFrameDelay) {
+
+        auto elapsedTime = std::chrono::steady_clock::now() - startTime;
+
+        if (elapsedTime >= std::chrono::milliseconds(static_cast<long long>(launchTimeDelay))) {
             position.x += direction.x * normalizedVelocity;
             position.y += direction.y * normalizedVelocity;
-        } else {
-            launchFrameDelayCount++;
         }
 
         canCollide = true;

@@ -44,11 +44,31 @@ public:
     }
 
     static Level* getLevel1() {
+        vector<vector<Collider*>> colliders;
+        int squareSize = 50;
+        int numberSquares = screenWidth/squareSize;
+        int numberPhases = 3;
+        for(int i=0; i<numberPhases; i++) {
+            int posX = 0;
+            vector<Collider*> row = {};
+            int value = i+1;
+            for(int j=0; j<numberSquares; j++) {
+                posX = squareSize*j;
+                row.push_back(new Square(posX, 0, squareSize, Color::RED, Color::WHITE, value));
+                if(j==numberSquares/2) row.push_back(new Square(posX, 0, squareSize, Color::RED, Color::WHITE, 15));
+            }
+            colliders.push_back(row);
+        }
+        return new Level(colliders);
+    }
+
+    static Level* getLevel2() {
         int squareSize = 50;
         vector<vector<Collider*>> colliders;
         vector<Collider*> line1 = {};
         for(int i=3; i<11; i++) {
-            line1.push_back(new Square(i*squareSize, 0, squareSize, 10));
+            if(i!=6 || i!=7) line1.push_back(new Square(i*squareSize, 0, squareSize, 10));
+            else line1.push_back(new Square(i*squareSize, 0, squareSize, 15));
         }
 
         vector<Collider*> line2 = {};
@@ -76,7 +96,7 @@ public:
         return new Level(colliders);
     }
 
-    static Level* getLevel2() {
+    static Level* getLevel3() {
         int squareSize = 50;
         vector<vector<Collider*>> colliders;
         vector<Collider*> line1 = {};

@@ -2,10 +2,6 @@
 
 TODO-DO:
     - Fazer destrutores
-    - Verificar colisão entre square-ball em quinas, em alguns momentos a bola colide centenas de vezes
-    - Criar superclasse SCREEN pra evitar duplicação de código
-    - Modificar o delay de lançamento de frame para tempo
-    - Melhorar gerenciamento de fases e turnos no GameRunner
 
 - Extras:
     - Tela inicial (bonitinha, com efeitos :)))

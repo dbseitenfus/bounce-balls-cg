@@ -14,7 +14,6 @@
 class ScreenManager {
 private:
     static ScreenManager *screenManager; /**< Instância singleton do ScreenManager. */
-    int currentScreen; /**< Tela atual sendo exibida. */
 
     /**
      * @brief Construtor privado para implementar o padrão singleton.
@@ -27,6 +26,7 @@ public:
     static const int HOME_SCREEN = 0;
     static const int GAME_SCREEN = 1;
     static const int GAME_OVER_SCREEN = 2;
+    int currentScreen; /**< Tela atual sendo exibida. */
 
     /**
      * @brief Obtém a instância singleton do ScreenManager.

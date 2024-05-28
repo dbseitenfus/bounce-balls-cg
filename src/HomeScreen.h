@@ -69,7 +69,7 @@ public:
             direction.y = (rand() % 200)-100;
             direction.normalize();
             Ball *ball = new Ball(position, direction, rand()%10, Color::getRandomColor(), rand()%150+50);
-            ball->setLaunchFrameDelay(i*2);
+            ball->setLaunchTimeDelay(i*2);
             balls.push_back(ball);
         }
     }

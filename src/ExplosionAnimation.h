@@ -70,7 +70,7 @@ public:
             direction.y = (rand() % 200)-100;
             direction.normalize();
             Ball ball = *new Ball(position, direction, 3, Color::MAGIC_MINT, 200);
-            ball.setLaunchFrameDelay(i*2);
+            ball.setLaunchTimeDelay(i*2);
             particles.push_back(ball);
         }
     }
