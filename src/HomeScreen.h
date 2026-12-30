@@ -1,9 +1,9 @@
 /**
  * @file HomeScreen.h
- * @brief DeclaraÁ„o da classe HomeScreen que representa a tela inicial da aplicaÁ„o.
+ * @brief Declara√ß√£o da classe HomeScreen que representa a tela inicial da aplica√ß√£o.
  *
- * A classe HomeScreen È respons·vel por configurar e renderizar a tela inicial da aplicaÁ„o,
- * incluindo o logotipo, a cor de fundo, as bolas, as bordas e os botıes.
+ * A classe HomeScreen √© respons√°vel por configurar e renderizar a tela inicial da aplica√ß√£o,
+ * incluindo o logotipo, a cor de fundo, as bolas, as bordas e os bot√µes.
  */
 
 #ifndef HOMESCREEN_H_INCLUDED
@@ -19,7 +19,7 @@ using namespace std;
 
 /**
  * @class HomeScreen
- * @brief Esta classe representa a tela inicial da aplicaÁ„o.
+ * @brief Esta classe representa a tela inicial da aplica√ß√£o.
  */
 class HomeScreen {
 
@@ -48,16 +48,16 @@ public:
     }
 
     /**
-     * @brief Configura a imagem do logotipo e sua posiÁ„o na tela inicial.
+     * @brief Configura a imagem do logotipo e sua posi√ß√£o na tela inicial.
      */
     void setupLogo() {
-        logo = new Image(new Bmp(".\\bounce-balls-cg\\images\\logo.bmp"), 0, 0);
+        logo = new Image(new Bmp("images/logo.bmp"), 0, 0);
         logo->transparency = true;
         centralizeImage(logo, 0, 0, width, height, 0, 0, 0, 100);
     }
 
     /**
-     * @brief Cria as bolas e define suas posiÁıes e direÁıes iniciais.
+     * @brief Cria as bolas e define suas posi√ß√µes e dire√ß√µes iniciais.
      */
     void createBalls() {
         Vector2 position;
@@ -94,8 +94,8 @@ public:
     }
 
     /**
-     * @brief Verifica colisıes entre uma bola e as bordas da tela.
-     * @param ball Ponteiro para a bola a ser verificada quanto a colisıes.
+     * @brief Verifica colis√µes entre uma bola e as bordas da tela.
+     * @param ball Ponteiro para a bola a ser verificada quanto a colis√µes.
      */
     void checkCollisions(Ball *ball) {
         for(int i=0; i<edges.size(); i++) {
@@ -109,12 +109,12 @@ public:
     }
 
     /**
-     * @brief Centraliza a imagem fornecida dentro do contÍiner especificado.
+     * @brief Centraliza a imagem fornecida dentro do cont√™iner especificado.
      * @param image Ponteiro para a imagem a ser centralizada.
-     * @param x1 Limite esquerdo do contÍiner.
-     * @param y1 Limite superior do contÍiner.
-     * @param x2 Limite direito do contÍiner.
-     * @param y2 Limite inferior do contÍiner.
+     * @param x1 Limite esquerdo do cont√™iner.
+     * @param y1 Limite superior do cont√™iner.
+     * @param x2 Limite direito do cont√™iner.
+     * @param y2 Limite inferior do cont√™iner.
      * @param topMargin Margem do limite superior.
      * @param leftMargin Margem do limite esquerdo.
      * @param rightMargin Margem do limite direito.
@@ -129,21 +129,21 @@ public:
     }
 
     /**
-     * @brief AÁ„o a ser executada quando o bot„o de iniciar È clicado.
+     * @brief A√ß√£o a ser executada quando o bot√£o de iniciar √© clicado.
      */
     static void startButtonAction() {
         ScreenManager::getInstance()->setScreen(ScreenManager::GAME_SCREEN);
     }
 
     /**
-     * @brief Adiciona botıes ‡ tela inicial.
+     * @brief Adiciona bot√µes √† tela inicial.
      */
     void addButons() {
         buttonManager->addButton(width/2-100, height/2-70-40, width/2+100, height/2-70+40, "Iniciar jogo", Color::GREEN, Color::WHITE, false, startButtonAction);
     }
 
     /**
-     * @brief Renderiza a tela inicial, incluindo o fundo, bolas, logotipo e botıes.
+     * @brief Renderiza a tela inicial, incluindo o fundo, bolas, logotipo e bot√µes.
      */
     void render() {
         CV::clear(backgroundColor.r, backgroundColor.g, backgroundColor.b);
@@ -153,7 +153,7 @@ public:
     }
 
     /**
-     * @brief Renderiza as bolas, atualiza suas posiÁıes e verifica colisıes.
+     * @brief Renderiza as bolas, atualiza suas posi√ß√µes e verifica colis√µes.
      */
     void renderBalls() {
         for(int i=0; i<balls.size(); i++) {
@@ -165,10 +165,10 @@ public:
     }
 
     /**
-     * @brief Atualiza o estado do mouse para interaÁıes com os botıes.
+     * @brief Atualiza o estado do mouse para intera√ß√µes com os bot√µes.
      * @param mx Coordenada X do mouse.
      * @param my Coordenada Y do mouse.
-     * @param state Estado do bot„o do mouse.
+     * @param state Estado do bot√£o do mouse.
      */
     void onMouseUpdated(int mx, int my, int state) {
         buttonManager->onMouseUpdated(mx, my, state);

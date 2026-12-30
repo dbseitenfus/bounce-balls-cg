@@ -30,3 +30,18 @@
 *.exe
 *.out
 *.app
+
+# Build
+build/
+bin/
+obj/
+__bin/
+__obj/
+
+# Code::Blocks (arquivos gerados pela IDE)
+*.depend
+*.layout
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

@@ -1,8 +1,8 @@
 /**
  * @file Text.h
- * @brief Definição da classe Text para renderização de texto na tela.
+ * @brief DefiniÃ§Ã£o da classe Text para renderizaÃ§Ã£o de texto na tela.
  *
- * Este arquivo contém a definição da classe Text, que é utilizada para renderizar texto na tela.
+ * Este arquivo contÃ©m a definiÃ§Ã£o da classe Text, que Ã© utilizada para renderizar texto na tela.
  */
 
 #ifndef TEXT_H_INCLUDED
@@ -13,7 +13,7 @@
 #include <string>
 
 /**
- * Classe para renderização de texto na tela.
+ * Classe para renderizaÃ§Ã£o de texto na tela.
  */
 class Text {
 public:
@@ -49,7 +49,7 @@ public:
     }
 
     ~Text() {
-        delete[] text; // Liberar a memória alocada para o texto
+        delete[] text; // Liberar a memÃ³ria alocada para o texto
     }
 
     /**
@@ -63,8 +63,8 @@ public:
     void generateTextByValue(int _value) {
         std::string str = std::to_string(_value);
         textLength = str.length();
-        text = new char[textLength + 1]; // Alocar memória para o texto
-        strcpy(const_cast<char*>(text), str.c_str()); // Copiar a string convertida para a memória alocada
+        text = new char[textLength + 1]; // Alocar memÃ³ria para o texto
+        strcpy(const_cast<char*>(text), str.c_str()); // Copiar a string convertida para a memÃ³ria alocada
     }
 };
 

@@ -1,8 +1,8 @@
 /**
  * @file CollisionDetector.h
- * @brief DeclaraÁ„o da classe CollisionDetector que contÈm mÈtodos est·ticos para detecÁ„o de colisıes.
+ * @brief Declara√ß√£o da classe CollisionDetector que cont√©m m√©todos est√°ticos para detec√ß√£o de colis√µes.
  *
- * A classe CollisionDetector fornece mÈtodos para verificar colisıes entre bolas e outros objetos no jogo.
+ * A classe CollisionDetector fornece m√©todos para verificar colis√µes entre bolas e outros objetos no jogo.
  */
 
 #ifndef COLLISIONDETECTOR_H_INCLUDED
@@ -14,26 +14,26 @@
 
 /**
  * @class CollisionDetector
- * @brief Classe que fornece mÈtodos para detecÁ„o de colisıes no jogo.
+ * @brief Classe que fornece m√©todos para detec√ß√£o de colis√µes no jogo.
  */
 class CollisionDetector {
 public:
     /**
-     * @brief Verifica se houve colis„o entre uma bola e dois pontos.
-     * @param ball A bola a ser verificada para colis„o.
+     * @brief Verifica se houve colis√£o entre uma bola e dois pontos.
+     * @param ball A bola a ser verificada para colis√£o.
      * @param p1 O primeiro ponto.
      * @param p2 O segundo ponto.
-     * @return Retorna true se houve colis„o, false caso contr·rio.
+     * @return Retorna true se houve colis√£o, false caso contr√°rio.
      */
     static bool isCollided(Ball ball, Vector2 p1, Vector2 p2) {
         return checkIntersection(ball.position, ball.radius, p1) || checkIntersection(ball.position, ball.radius, p2);
     }
 
     /**
-     * @brief Verifica se houve colis„o entre uma bola e uma linha.
-     * @param ball A bola a ser verificada para colis„o.
-     * @param line A linha a ser verificada para colis„o.
-     * @return Retorna true se houve colis„o, false caso contr·rio.
+     * @brief Verifica se houve colis√£o entre uma bola e uma linha.
+     * @param ball A bola a ser verificada para colis√£o.
+     * @param line A linha a ser verificada para colis√£o.
+     * @return Retorna true se houve colis√£o, false caso contr√°rio.
      */
     static bool isCollided(Ball ball, Line line) {
         for(int i = 0; i < sizeof(line.points) / sizeof(Vector2); i++) {
@@ -46,11 +46,11 @@ public:
 
 private:
     /**
-     * @brief Verifica se um ponto est· dentro do cÌrculo definido pela posiÁ„o e raio da bola.
-     * @param circlePoint A posiÁ„o do centro do cÌrculo.
-     * @param radius O raio do cÌrculo.
+     * @brief Verifica se um ponto est√° dentro do c√≠rculo definido pela posi√ß√£o e raio da bola.
+     * @param circlePoint A posi√ß√£o do centro do c√≠rculo.
+     * @param radius O raio do c√≠rculo.
      * @param point O ponto a ser verificado.
-     * @return Retorna true se o ponto est· dentro do cÌrculo, false caso contr·rio.
+     * @return Retorna true se o ponto est√° dentro do c√≠rculo, false caso contr√°rio.
      */
     static bool checkIntersection(Vector2 circlePoint, float radius, Vector2 point) {
         float dist = point.distance(circlePoint);

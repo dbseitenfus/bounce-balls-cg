@@ -6,97 +6,97 @@
 
 /**
  * @file Collider.h
- * @brief DeclaraÁ„o da classe abstrata Collider que representa um objeto colidÌvel no jogo.
+ * @brief Declara√ß√£o da classe abstrata Collider que representa um objeto colid√≠vel no jogo.
  *
  * A classe Collider serve como uma interface para todos os objetos que podem colidir com uma bola no jogo.
  */
 
 /**
  * @class Collider
- * @brief Interface para objetos colidÌveis no jogo.
+ * @brief Interface para objetos colid√≠veis no jogo.
  */
 class Collider {
 public:
     /**
-     * @brief Verifica se houve colis„o com uma bola.
-     * @param ball A bola a ser verificada para colis„o.
-     * @return Retorna true se houve colis„o, false caso contr·rio.
+     * @brief Verifica se houve colis√£o com uma bola.
+     * @param ball A bola a ser verificada para colis√£o.
+     * @return Retorna true se houve colis√£o, false caso contr√°rio.
      */
     virtual bool isCollided(Ball ball) {
         return false;
     }
 
     /**
-     * @brief Verifica se a colis„o ocorreu em um canto.
-     * @return Retorna true se a colis„o foi em um canto, false caso contr·rio.
+     * @brief Verifica se a colis√£o ocorreu em um canto.
+     * @return Retorna true se a colis√£o foi em um canto, false caso contr√°rio.
      */
     virtual bool isCollidedIntoACorner() {
         return false;
     }
 
     /**
-     * @brief Calcula a normal da superfÌcie onde ocorreu a colis„o.
+     * @brief Calcula a normal da superf√≠cie onde ocorreu a colis√£o.
      */
     virtual void calculateNormal() {
-        // MÈtodo a ser implementado pelas classes derivadas.
+        // M√©todo a ser implementado pelas classes derivadas.
     }
 
     /**
-     * @brief ObtÈm a normal da superfÌcie onde ocorreu a colis„o.
-     * @return Vetor representando a normal da superfÌcie.
+     * @brief Obt√©m a normal da superf√≠cie onde ocorreu a colis√£o.
+     * @return Vetor representando a normal da superf√≠cie.
      */
     virtual Vector2 getNormal() {
         return Vector2();
     }
 
     /**
-     * @brief Renderiza o objeto colidÌvel.
+     * @brief Renderiza o objeto colid√≠vel.
      */
     virtual void render() {
-        // MÈtodo a ser implementado pelas classes derivadas.
+        // M√©todo a ser implementado pelas classes derivadas.
     }
 
     /**
-     * @brief Decrementa o valor do objeto colidÌvel.
+     * @brief Decrementa o valor do objeto colid√≠vel.
      */
     virtual void decreaseValue() {
-        // MÈtodo a ser implementado pelas classes derivadas.
+        // M√©todo a ser implementado pelas classes derivadas.
     }
 
     /**
-     * @brief ObtÈm o valor do objeto colidÌvel.
-     * @return Valor do objeto colidÌvel.
+     * @brief Obt√©m o valor do objeto colid√≠vel.
+     * @return Valor do objeto colid√≠vel.
      */
     virtual int getValue() {
         return 0;
     }
 
     /**
-     * @brief Define a posiÁ„o do objeto colidÌvel.
-     * @param _position Nova posiÁ„o do objeto.
+     * @brief Define a posi√ß√£o do objeto colid√≠vel.
+     * @param _position Nova posi√ß√£o do objeto.
      */
     virtual void setPosition(Vector2 _position) {
-        // MÈtodo a ser implementado pelas classes derivadas.
+        // M√©todo a ser implementado pelas classes derivadas.
     }
 
     /**
-     * @brief Define a posiÁ„o Y do objeto colidÌvel.
-     * @param _y Nova posiÁ„o Y do objeto.
+     * @brief Define a posi√ß√£o Y do objeto colid√≠vel.
+     * @param _y Nova posi√ß√£o Y do objeto.
      */
     virtual void setPositionY(float _y) {
-        // MÈtodo a ser implementado pelas classes derivadas.
+        // M√©todo a ser implementado pelas classes derivadas.
     }
 
     /**
-     * @brief ObtÈm a posiÁ„o do objeto colidÌvel.
-     * @return PosiÁ„o do objeto.
+     * @brief Obt√©m a posi√ß√£o do objeto colid√≠vel.
+     * @return Posi√ß√£o do objeto.
      */
     virtual Vector2 getPosition() {
         return Vector2();
     }
 
     /**
-     * @brief ObtÈm o tamanho do objeto colidÌvel.
+     * @brief Obt√©m o tamanho do objeto colid√≠vel.
      * @return Tamanho do objeto.
      */
     virtual int getSize() {

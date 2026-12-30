@@ -1,9 +1,9 @@
 /**
  * @file GameRunner.h
- * @brief DeclaraÁ„o da classe GameRunner, respons·vel pela lÛgica principal do jogo.
+ * @brief Declara√ß√£o da classe GameRunner, respons√°vel pela l√≥gica principal do jogo.
  *
- * A classe GameRunner gerencia o fluxo do jogo, incluindo renderizaÁ„o, atualizaÁ„o de objetos,
- * controle de nÌveis e detecÁ„o de colisıes.
+ * A classe GameRunner gerencia o fluxo do jogo, incluindo renderiza√ß√£o, atualiza√ß√£o de objetos,
+ * controle de n√≠veis e detec√ß√£o de colis√µes.
  */
 
 
@@ -26,7 +26,7 @@ using namespace std;
 
 /**
  * @class GameRunner
- * @brief Classe que gerencia a execuÁ„o principal do jogo, incluindo a lÛgica de turnos, nÌveis e colisıes.
+ * @brief Classe que gerencia a execu√ß√£o principal do jogo, incluindo a l√≥gica de turnos, n√≠veis e colis√µes.
  */
 class GameRunner {
 
@@ -63,7 +63,7 @@ public:
     }
 
     /**
-     * @brief Carrega os nÌveis do jogo.
+     * @brief Carrega os n√≠veis do jogo.
      */
     void loadLevels() {
         levelIndex = 0;
@@ -73,8 +73,8 @@ public:
     }
 
     /**
-     * @brief Carrega os colidÌveis para o turno atual do nÌvel.
-     * @param turn Õndice do turno.
+     * @brief Carrega os colid√≠veis para o turno atual do n√≠vel.
+     * @param turn √çndice do turno.
      */
     void loadLevelTurn(int turn) {
         if(turn > levels[levelIndex]->colliders.size()-1) return;
@@ -87,7 +87,7 @@ public:
     }
 
     /**
-     * @brief AvanÁa para o prÛximo turno.
+     * @brief Avan√ßa para o pr√≥ximo turno.
      */
     void nextTurn() {
         if(isLevelFinished()) {
@@ -105,7 +105,7 @@ public:
     }
 
     /**
-     * @brief AvanÁa para o prÛximo nÌvel.
+     * @brief Avan√ßa para o pr√≥ximo n√≠vel.
      */
     void nextLevel() {
         if(levelIndex+1==levels.size()) {
@@ -162,7 +162,7 @@ public:
     }
 
     /**
-     * @brief Renderiza o cabeÁalho.
+     * @brief Renderiza o cabe√ßalho.
      */
     void renderHeader() {
         headerBackground.render();
@@ -171,7 +171,7 @@ public:
     }
 
     /**
-     * @brief Renderiza o texto do nÌvel e outras informaÁıes no cabeÁalho.
+     * @brief Renderiza o texto do n√≠vel e outras informa√ß√µes no cabe√ßalho.
      */
     //TODO: Otimizar
     void renderLevelText() {
@@ -188,7 +188,7 @@ public:
     }
 
     /**
-     * @brief Limpa os objetos renderiz·veis.
+     * @brief Limpa os objetos renderiz√°veis.
      */
     void clearRenderables() {
         colliders.clear();
@@ -196,7 +196,7 @@ public:
     }
 
     /**
-     * @brief Renderiza os objetos colidÌveis.
+     * @brief Renderiza os objetos colid√≠veis.
      */
     void renderCollidables() {
         for(int i=0; i<colliders.size(); i++) {
@@ -214,7 +214,7 @@ public:
     }
 
     /**
-     * @brief Dispara as bolas do canh„o.
+     * @brief Dispara as bolas do canh√£o.
      */
     void fire() {
         turnStarted = true;
@@ -227,15 +227,15 @@ public:
     }
 
     /**
-     * @brief Verifica se est· pronto para disparar.
-     * @return Retorna true se est· pronto para disparar, false caso contr·rio.
+     * @brief Verifica se est√° pronto para disparar.
+     * @return Retorna true se est√° pronto para disparar, false caso contr√°rio.
      */
     bool isReadyToFire() {
         return balls.size() == 0;
     }
 
     /**
-     * @brief Atualiza a posiÁ„o das bolas.
+     * @brief Atualiza a posi√ß√£o das bolas.
      */
     void updateBalls() {
         for (int i=0; i<balls.size(); i++) {
@@ -252,7 +252,7 @@ public:
     }
 
     /**
-     * @brief Verifica as colisıes das bolas com os colidÌveis e bordas.
+     * @brief Verifica as colis√µes das bolas com os colid√≠veis e bordas.
      * @param ball Ponteiro para a bola a ser verificada.
      */
     void checkCollisions(Ball *ball) {
@@ -281,7 +281,7 @@ public:
     /**
      * @brief Verifica se o jogo acabou.
      * @return
-     * @return Retorna true se o jogo acabou, false caso contr·rio.
+     * @return Retorna true se o jogo acabou, false caso contr√°rio.
      */
     bool isGameOver() {
         for(int i=0; i<colliders.size(); i++) {
@@ -293,16 +293,16 @@ public:
 
     /**
      * @brief Verifica se o turno atual terminou.
-     * @return Retorna true se o turno terminou, false caso contr·rio.
+     * @return Retorna true se o turno terminou, false caso contr√°rio.
      */
     bool isTurnFinished() {
         return turnStarted && isReadyToFire();
     }
 
     /**
-     * @brief Verifica se a bola est· viva (dentro dos limites da tela).
+     * @brief Verifica se a bola est√° viva (dentro dos limites da tela).
      * @param ball Ponteiro para a bola a ser verificada.
-     * @return Retorna true se a bola est· viva, false caso contr·rio.
+     * @return Retorna true se a bola est√° viva, false caso contr√°rio.
      */
     bool isBallAlive(Ball *ball) {
         return ball->position.y > 0 && ball->position.x > 0 && ball->position.x < screenWidth && ball->position.y < screenHeight;
@@ -310,24 +310,24 @@ public:
 
     /**
      * @brief Remove uma bola da lista de bolas.
-     * @param index Õndice da bola a ser removida.
+     * @param index √çndice da bola a ser removida.
      */
     void removeBall(int index) {
         balls.erase(balls.begin() + index);
     }
 
     /**
-     * @brief Verifica se o colidÌvel ainda est· "vivo" (valor maior que 0).
-     * @param collider Ponteiro para o colidÌvel a ser verificado.
-     * @return Retorna true se o colidÌvel est· vivo, false caso contr·rio.
+     * @brief Verifica se o colid√≠vel ainda est√° "vivo" (valor maior que 0).
+     * @param collider Ponteiro para o colid√≠vel a ser verificado.
+     * @return Retorna true se o colid√≠vel est√° vivo, false caso contr√°rio.
      */
     bool isColliderAlive(Collider *collider) {
         return collider->getValue() > 0;
     }
 
     /**
-     * @brief Remove um colidÌvel da lista de colidÌveis.
-     * @param index Õndice do colidÌvel a ser removido.
+     * @brief Remove um colid√≠vel da lista de colid√≠veis.
+     * @param index √çndice do colid√≠vel a ser removido.
      */
     void removeCollider(int index) {
         startExplosionAnimation(colliders[index]->getPosition());
@@ -335,8 +335,8 @@ public:
     }
 
     /**
-     * @brief Inicia a animaÁ„o de explos„o na posiÁ„o especificada.
-     * @param position PosiÁ„o da explos„o.
+     * @brief Inicia a anima√ß√£o de explos√£o na posi√ß√£o especificada.
+     * @param position Posi√ß√£o da explos√£o.
      */
     void startExplosionAnimation(Vector2 position) {
         explosionAnimation->setPosition(position);
@@ -344,10 +344,10 @@ public:
     }
 
     /**
-     * @brief Atualiza a direÁ„o do canh„o com base na posiÁ„o do mouse.
-     * @param mx PosiÁ„o x do mouse.
-     * @param my PosiÁ„o y do mouse.
-     * @param state Estado do bot„o do mouse (0 para pressionado, 1 para liberado).
+     * @brief Atualiza a dire√ß√£o do canh√£o com base na posi√ß√£o do mouse.
+     * @param mx Posi√ß√£o x do mouse.
+     * @param my Posi√ß√£o y do mouse.
+     * @param state Estado do bot√£o do mouse (0 para pressionado, 1 para liberado).
      */
     void onMouseUpdated(int mx, int my, int state) {
         cannon->updateDirection(mx, my);
@@ -358,8 +358,8 @@ public:
     }
 
     /**
-     * @brief Verifica se o nÌvel atual foi concluÌdo.
-     * @return Retorna true se o nÌvel foi concluÌdo, false caso contr·rio.
+     * @brief Verifica se o n√≠vel atual foi conclu√≠do.
+     * @return Retorna true se o n√≠vel foi conclu√≠do, false caso contr√°rio.
      */
     bool isLevelFinished() {
         return colliders.size() == 0;

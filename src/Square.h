@@ -1,6 +1,6 @@
 /**
  * @file Square.h
- * @brief Define a classe Square que representa um quadrado colÌdivel no jogo.
+ * @brief Define a classe Square que representa um quadrado col√≠divel no jogo.
  */
 
 #ifndef SQUARE_H_INCLUDED
@@ -48,7 +48,7 @@ public:
     }
 
     /**
-     * @brief Gera as linhas que compıem o quadrado.
+     * @brief Gera as linhas que comp√µem o quadrado.
      * @param x A coordenada x do canto superior esquerdo do quadrado.
      * @param y A coordenada y do canto superior esquerdo do quadrado.
      * @param size O tamanho do quadrado.
@@ -98,8 +98,8 @@ public:
 
      /**
      * @brief Verifica se o quadrado colidiu com a bola.
-     * @param ball A bola com a qual verificar a colis„o.
-     * @return true se houve colis„o, false caso contr·rio.
+     * @param ball A bola com a qual verificar a colis√£o.
+     * @return true se houve colis√£o, false caso contr√°rio.
      */
     bool isCollided(Ball ball) override {
         for(int i=0; i<4; i++) {
@@ -113,15 +113,15 @@ public:
     }
 
     /**
-     * @brief Verifica se a colis„o ocorreu em um canto do quadrado.
-     * @return true se a colis„o foi em um canto, false caso contr·rio.
+     * @brief Verifica se a colis√£o ocorreu em um canto do quadrado.
+     * @return true se a colis√£o foi em um canto, false caso contr√°rio.
      */
     bool isCollidedIntoACorner() override {
         return lines[collidedLineIndex]->isCollidedIntoACorner();
     }
 
     /**
-     * @brief Calcula a normal da linha de colis„o.
+     * @brief Calcula a normal da linha de colis√£o.
      */
      void calculateNormal() {
         Line *line = lines[collidedLineIndex];
@@ -129,8 +129,8 @@ public:
     }
 
     /**
-     * @brief ObtÈm a normal da linha de colis„o.
-     * @return A normal da linha de colis„o.
+     * @brief Obt√©m a normal da linha de colis√£o.
+     * @return A normal da linha de colis√£o.
      */
     Vector2 getNormal() {
         Line *line = lines[collidedLineIndex];
@@ -147,7 +147,7 @@ public:
     }
 
     /**
-     * @brief ObtÈm o valor atual do quadrado.
+     * @brief Obt√©m o valor atual do quadrado.
      * @return O valor atual do quadrado.
      */
     int getValue() override {
@@ -155,8 +155,8 @@ public:
     }
 
     /**
-     * @brief Define a posiÁ„o do quadrado.
-     * @param _position A posiÁ„o a ser definida.
+     * @brief Define a posi√ß√£o do quadrado.
+     * @param _position A posi√ß√£o a ser definida.
      */
     void setPosition(Vector2 _position) override {
         generateLines(_position.x, _position.y, size);
@@ -164,8 +164,8 @@ public:
     }
 
     /**
-     * @brief Define a posiÁ„o vertical do quadrado.
-     * @param _y A coordenada y da nova posiÁ„o.
+     * @brief Define a posi√ß√£o vertical do quadrado.
+     * @param _y A coordenada y da nova posi√ß√£o.
      */
     void setPositionY(float _y) override {
         generateLines(x1, _y, size);
@@ -173,15 +173,15 @@ public:
     }
 
     /**
-     * @brief ObtÈm a posiÁ„o do quadrado.
-     * @return A posiÁ„o atual do quadrado.
+     * @brief Obt√©m a posi√ß√£o do quadrado.
+     * @return A posi√ß√£o atual do quadrado.
      */
     Vector2 getPosition() override {
         return *new Vector2(x1, y1);
     }
 
     /**
-     * @brief ObtÈm o tamanho do quadrado.
+     * @brief Obt√©m o tamanho do quadrado.
      * @return O tamanho do quadrado.
      */
     int getSize() override {

@@ -7,8 +7,8 @@
 using namespace std;
 
 /**
-    Os colisores são criados em uma matriz, representando cada turno do jogo. A cada turno, uma nova linha é renderizada, até acabar.
-    As posições dos colisores são iniciadas nessa classe apenas com sua posição x, pois a posição x é alterada conforme o turno da partida.
+    Os colisores sÃ£o criados em uma matriz, representando cada turno do jogo. A cada turno, uma nova linha Ã© renderizada, atÃ© acabar.
+    As posiÃ§Ãµes dos colisores sÃ£o iniciadas nessa classe apenas com sua posiÃ§Ã£o x, pois a posiÃ§Ã£o x Ã© alterada conforme o turno da partida.
 */
 
 class Level {

@@ -5,13 +5,13 @@ TODO-DO:
 
 - Extras:
     - Tela inicial (bonitinha, com efeitos :)))
-    - Tela e detecÁ„o de game over
-    - Efeito de explos„o
+    - Tela e detec√ß√£o de game over
+    - Efeito de explos√£o
     - Multiplas fases (fase 1, 2, 3, 4, 5, 6)
-    - InteraÁ„o/reflex„o da bola com o canto dos quadrados
+    - Intera√ß√£o/reflex√£o da bola com o canto dos quadrados
     - Header
-    - Estrutura de OO e padrıes de projeto.
-        - COLIS√O: Classe Collidable possui duas funÁıes virtuais para detecÁ„o de colis„o e geraÁ„o do vetor normal para reflex„o.
+    - Estrutura de OO e padr√µes de projeto.
+        - COLIS√ÉO: Classe Collidable possui duas fun√ß√µes virtuais para detec√ß√£o de colis√£o e gera√ß√£o do vetor normal para reflex√£o.
                     Collidable
                     /         \
                   Line ---- Square
