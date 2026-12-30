@@ -46,18 +46,18 @@ public:
    }
 
    // Adicionem os demais overloads de operadores aqui.
-    Vector2 operator * (float scalar) const { // multiplicação por escalar
+    Vector2 operator * (float scalar) const { // multiplicaÃ§Ã£o por escalar
         Vector2 aux(x * scalar, y * scalar);
         return ( aux );
     }
 
-    Vector2& operator += (const Vector2& v) { // soma e atribuição
+    Vector2& operator += (const Vector2& v) { // soma e atribuiÃ§Ã£o
         x += v.x;
         y += v.y;
         return *this;
     }
 
-    bool operator == (const Vector2& v) { // soma e atribuição
+    bool operator == (const Vector2& v) { // soma e atribuiÃ§Ã£o
         return x == v.x && y == v.y;
     }
 

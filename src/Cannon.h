@@ -1,9 +1,9 @@
 /**
  * @file Cannon.h
- * @brief DeclaraÁ„o da classe Cannon que representa um canh„o no jogo.
+ * @brief Declara√ß√£o da classe Cannon que representa um canh√£o no jogo.
  *
- * A classe Cannon È respons·vel por gerenciar as propriedades e comportamentos de um canh„o, incluindo sua posiÁ„o,
- * direÁ„o, capacidade de bolas e lanÁamento das bolas.
+ * A classe Cannon √© respons√°vel por gerenciar as propriedades e comportamentos de um canh√£o, incluindo sua posi√ß√£o,
+ * dire√ß√£o, capacidade de bolas e lan√ßamento das bolas.
  */
 
 #ifndef CANNON_H_INCLUDED
@@ -20,7 +20,7 @@
 
 /**
  * @class Cannon
- * @brief Esta classe representa um canh„o no jogo.
+ * @brief Esta classe representa um canh√£o no jogo.
  */
 class Cannon {
 
@@ -32,34 +32,34 @@ public:
 
     /**
      * @brief Construtor da classe Cannon.
-     * @param _position PosiÁ„o inicial do canh„o.
-     * @param _direction DireÁ„o inicial do canh„o.
-     * @param _ballCapacity Capacidade inicial de bolas do canh„o.
+     * @param _position Posi√ß√£o inicial do canh√£o.
+     * @param _direction Dire√ß√£o inicial do canh√£o.
+     * @param _ballCapacity Capacidade inicial de bolas do canh√£o.
      */
     Cannon(Vector2 _position, Vector2 _direction, int _ballCapacity) : position(_position), direction(_direction), ballCapacity(_ballCapacity) {
 
     }
 
     /**
-     * @brief Renderiza o canh„o na tela.
+     * @brief Renderiza o canh√£o na tela.
      */
     void render(){
         CV::color(1,1,0);
-        Vector2 endPos = position + direction * 50; // Calcula a posiÁ„o final do canh„o
-        CV::line(position, endPos); // Desenha o cano do canh„o
+        Vector2 endPos = position + direction * 50; // Calcula a posi√ß√£o final do canh√£o
+        CV::line(position, endPos); // Desenha o cano do canh√£o
     }
 
     /**
-     * @brief Atualiza a direÁ„o do canh„o com base na posiÁ„o do mouse.
-     * @param mouseX PosiÁ„o X do mouse.
-     * @param mouseY PosiÁ„o Y do mouse.
+     * @brief Atualiza a dire√ß√£o do canh√£o com base na posi√ß√£o do mouse.
+     * @param mouseX Posi√ß√£o X do mouse.
+     * @param mouseY Posi√ß√£o Y do mouse.
      */
     void updateDirection(int mouseX, int mouseY) {
         direction = position.direction(Vector2(mouseX, mouseY));
     }
 
     /**
-     * @brief Retorna um vetor de bolas prontas para serem lanÁadas.
+     * @brief Retorna um vetor de bolas prontas para serem lan√ßadas.
      * @param ballVelocity Velocidade das bolas.
      * @return Vetor de objetos Ball.
      */
@@ -74,7 +74,7 @@ public:
     }
 
     /**
-     * @brief Aumenta a capacidade de bolas do canh„o.
+     * @brief Aumenta a capacidade de bolas do canh√£o.
      */
     void increaseCapacity() {
         ballCapacity++;

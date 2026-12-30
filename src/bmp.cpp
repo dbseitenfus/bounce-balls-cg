@@ -83,7 +83,7 @@ void Bmp::load(const char *fileName) {
   bytesPerLine =(3 * (width + 1) / 4) * 4;
   imagesize    = bytesPerLine*height;
   int delta    = bytesPerLine - (3 * width);
-  rowPadding = (4 - (width * 3) % 4) % 4; // Calcula o preenchimento necess·rio para garantir m˙ltiplos de 4 bytes por linha
+  rowPadding = (4 - (width * 3) % 4) % 4; // Calcula o preenchimento necess√°rio para garantir m√∫ltiplos de 4 bytes por linha
 
   //realiza diversas verificacoes de erro e compatibilidade
   if( header.type != 19778 ){
@@ -124,7 +124,7 @@ void Bmp::load(const char *fileName) {
 }
 
 /**
-* PrÈ-processa os dados da bitmap, realizando a divis„o por 255 para a canvas renderizar e evitar realizar esse c·lculo a cada frame.
+* Pr√©-processa os dados da bitmap, realizando a divis√£o por 255 para a canvas renderizar e evitar realizar esse c√°lculo a cada frame.
 */
 void Bmp::preProcessData() {
     convertBGRtoRGB();
@@ -135,7 +135,7 @@ void Bmp::preProcessData() {
 }
 
 /**
-* PrÈ-processa os dados da bitmap, realizando a divis„o por 255 para a canvas renderizar e evitar realizar esse c·lculo a cada frame.
+* Pr√©-processa os dados da bitmap, realizando a divis√£o por 255 para a canvas renderizar e evitar realizar esse c√°lculo a cada frame.
 * @return Ponteiro para o array com os dados normalizados.
 */
 float* Bmp::getProcessedData() {
@@ -145,8 +145,8 @@ float* Bmp::getProcessedData() {
 /**
  * Retorna o preenchimento de linha (padding) da imagem BMP carregada.
  *
- * O preenchimento de linha refere-se ao n˙mero de bytes adicionais adicionados ao final de cada linha de dados de pixel
- * para garantir que o comprimento de cada linha seja um m˙ltiplo de 4 bytes.
+ * O preenchimento de linha refere-se ao n√∫mero de bytes adicionais adicionados ao final de cada linha de dados de pixel
+ * para garantir que o comprimento de cada linha seja um m√∫ltiplo de 4 bytes.
  *
  * @return O valor do preenchimento de linha (padding) em bytes.
  */

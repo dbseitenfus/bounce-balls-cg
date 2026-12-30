@@ -1,9 +1,9 @@
 /**
  * @file Ball.h
- * @brief DeclaraÁ„o da classe Ball que representa uma bola no jogo.
+ * @brief Declara√ß√£o da classe Ball que representa uma bola no jogo.
  *
- * A classe Ball È respons·vel por gerenciar as propriedades e comportamentos de uma bola, incluindo sua posiÁ„o,
- * direÁ„o, velocidade, renderizaÁ„o e detecÁ„o de colisıes.
+ * A classe Ball √© respons√°vel por gerenciar as propriedades e comportamentos de uma bola, incluindo sua posi√ß√£o,
+ * dire√ß√£o, velocidade, renderiza√ß√£o e detec√ß√£o de colis√µes.
  */
 
 #ifndef BALL_H_INCLUDED
@@ -33,9 +33,9 @@ public:
     bool canCollide = true;
 
     /**
-     * @brief Construtor da classe Ball com todos os par‚metros.
-     * @param _position PosiÁ„o inicial da bola.
-     * @param _direction DireÁ„o inicial da bola.
+     * @brief Construtor da classe Ball com todos os par√¢metros.
+     * @param _position Posi√ß√£o inicial da bola.
+     * @param _direction Dire√ß√£o inicial da bola.
      * @param _radius Raio da bola.
      * @param _backgroundColor Cor de fundo da bola.
      * @param _velocity Velocidade da bola.
@@ -45,9 +45,9 @@ public:
     }
 
     /**
-     * @brief Construtor da classe Ball com par‚metros padr„o para velocidade.
-     * @param _position PosiÁ„o inicial da bola.
-     * @param _direction DireÁ„o inicial da bola.
+     * @brief Construtor da classe Ball com par√¢metros padr√£o para velocidade.
+     * @param _position Posi√ß√£o inicial da bola.
+     * @param _direction Dire√ß√£o inicial da bola.
      * @param _radius Raio da bola.
      * @param _backgroundColor Cor de fundo da bola.
      */
@@ -67,7 +67,7 @@ public:
     }
 
     /**
-     * @brief Define o atraso em frames para o lanÁamento da bola.
+     * @brief Define o atraso em frames para o lan√ßamento da bola.
      * @param _launchFrameDelay Atraso em frames.
      */
     void setLaunchTimeDelay(float _launchTimeDelay) {
@@ -75,7 +75,7 @@ public:
     }
 
     /**
-     * @brief Atualiza a posiÁ„o da bola com base em sua direÁ„o e velocidade.
+     * @brief Atualiza a posi√ß√£o da bola com base em sua dire√ß√£o e velocidade.
      */
     void updatePosition() {
         float normalizedVelocity = getNormalizedVelocity(velocity);
@@ -100,9 +100,9 @@ public:
     }
 
     /**
-     * @brief Altera a direÁ„o da bola com base na colis„o.
-     * @param normalCollision Vetor normal da colis„o.
-     * @param collidedIntoACorner Indica se a colis„o foi em um vÈrtice.
+     * @brief Altera a dire√ß√£o da bola com base na colis√£o.
+     * @param normalCollision Vetor normal da colis√£o.
+     * @param collidedIntoACorner Indica se a colis√£o foi em um v√©rtice.
      */
     void changeDirection(Vector2 normalCollision, bool collidedIntoACorner) {
 
@@ -114,14 +114,14 @@ public:
         canCollide = false;
 
         if(collidedIntoACorner) {
-            // Calcula o ‚ngulo entre a direÁ„o atual da bola e a normal da linha de colis„o
+            // Calcula o √¢ngulo entre a dire√ß√£o atual da bola e a normal da linha de colis√£o
             float angle = atan2(direction.y, direction.x) - atan2(normalCollision.y, normalCollision.x);
 
-            // Reflete a direÁ„o da bola em relaÁ„o ‡ normal da linha de colis„o
-            if(normalCollision.x > 0) angle = -angle; // Inverte o ‚ngulo
-            Vector2 reflectedDirection(cos(angle), sin(angle)); // Calcula a nova direÁ„o
+            // Reflete a dire√ß√£o da bola em rela√ß√£o √† normal da linha de colis√£o
+            if(normalCollision.x > 0) angle = -angle; // Inverte o √¢ngulo
+            Vector2 reflectedDirection(cos(angle), sin(angle)); // Calcula a nova dire√ß√£o
 
-            direction = reflectedDirection; // Atualiza a direÁ„o da bola
+            direction = reflectedDirection; // Atualiza a dire√ß√£o da bola
         } else {
             float dotProduct = direction.dot(normalCollision);
             Vector2 reflection = direction - (normalCollision * (2 * dotProduct));

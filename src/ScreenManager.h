@@ -1,7 +1,7 @@
 /**
  * @file ScreenManager.h
- * @brief Define a classe ScreenManager respons·vel pela gest„o das telas do jogo.
- * Ela utiliza o padr„o de projeto Singleton.
+ * @brief Define a classe ScreenManager respons√°vel pela gest√£o das telas do jogo.
+ * Ela utiliza o padr√£o de projeto Singleton.
  */
 
 #ifndef SCREENMANAGER_H_INCLUDED
@@ -13,10 +13,10 @@
  */
 class ScreenManager {
 private:
-    static ScreenManager *screenManager; /**< Inst‚ncia singleton do ScreenManager. */
+    static ScreenManager *screenManager; /**< Inst√¢ncia singleton do ScreenManager. */
 
     /**
-     * @brief Construtor privado para implementar o padr„o singleton.
+     * @brief Construtor privado para implementar o padr√£o singleton.
      */
     ScreenManager() {
         currentScreen = HOME_SCREEN;
@@ -29,8 +29,8 @@ public:
     int currentScreen; /**< Tela atual sendo exibida. */
 
     /**
-     * @brief ObtÈm a inst‚ncia singleton do ScreenManager.
-     * @return Ponteiro para a inst‚ncia do ScreenManager.
+     * @brief Obt√©m a inst√¢ncia singleton do ScreenManager.
+     * @return Ponteiro para a inst√¢ncia do ScreenManager.
      */
     static ScreenManager* getInstance() {
         if (screenManager == nullptr) {
@@ -48,15 +48,15 @@ public:
     }
 
     /**
-     * @brief ObtÈm a tela atual sendo exibida.
-     * @return O cÛdigo da tela atual.
+     * @brief Obt√©m a tela atual sendo exibida.
+     * @return O c√≥digo da tela atual.
      */
     int getCurrentScreen() const {
         return currentScreen;
     }
 };
 
-// Inicializando a vari·vel est·tica screenManager
+// Inicializando a vari√°vel est√°tica screenManager
 ScreenManager* ScreenManager::screenManager = nullptr;
 
 #endif // SCREENMANAGER_H_INCLUDED

@@ -1,8 +1,8 @@
 /**
  * @file Button.h
- * @brief DefiniÁ„o da classe Button para representar um bot„o.
+ * @brief Defini√ß√£o da classe Button para representar um bot√£o.
  *
- * Este arquivo contÈm a definiÁ„o da classe Button, que representa um bot„o na tela, podendo conter um rÛtulo de texto e/ou um Ìcone.
+ * Este arquivo cont√©m a defini√ß√£o da classe Button, que representa um bot√£o na tela, podendo conter um r√≥tulo de texto e/ou um √≠cone.
  */
 
 
@@ -18,7 +18,7 @@
 typedef void (*Func)();
 
 /**
- * Classe para representar um bot„o na tela.
+ * Classe para representar um bot√£o na tela.
  */
 class Button {
   Color buttonColor;
@@ -39,11 +39,11 @@ public:
      * @param _y1 Coordenada y1.
      * @param _x2 Coordenada x2.
      * @param _y2 Coordenada y2.
-     * @param _label RÛtulo de texto do bot„o.
-     * @param _buttonColor Cor do bot„o.
-     * @param _textColor Cor do texto do bot„o.
-     * @param _selectable Indicador de selecionabilidade do bot„o.
-     * @param _action FunÁ„o de aÁ„o do bot„o.
+     * @param _label R√≥tulo de texto do bot√£o.
+     * @param _buttonColor Cor do bot√£o.
+     * @param _textColor Cor do texto do bot√£o.
+     * @param _selectable Indicador de selecionabilidade do bot√£o.
+     * @param _action Fun√ß√£o de a√ß√£o do bot√£o.
      */
   Button(float _x1, float _y1, float _x2, float _y2, const char *_label, Color _buttonColor, Color _textColor, bool _selectable, Func _action)
       : x1(_x1), y1(_y1), x2(_x2), y2(_y2), buttonColor(_buttonColor), selectable(_selectable), action(_action) {
@@ -53,17 +53,17 @@ public:
   }
 
   /**
-     *  Construtor da classe Button com Ìcone.
+     *  Construtor da classe Button com √≠cone.
      * @param _x1 Coordenada x1.
      * @param _y1 Coordenada y1.
      * @param _x2 Coordenada x2.
      * @param _y2 Coordenada y2.
-     * @param _label RÛtulo de texto do bot„o.
-     * @param _buttonColor Cor do bot„o.
-     * @param _textColor Cor do texto do bot„o.
-     * @param _selectable Indicador de selecionabilidade do bot„o.
-     * @param fileName Nome do arquivo do Ìcone.
-     * @param _action FunÁ„o de aÁ„o do bot„o.
+     * @param _label R√≥tulo de texto do bot√£o.
+     * @param _buttonColor Cor do bot√£o.
+     * @param _textColor Cor do texto do bot√£o.
+     * @param _selectable Indicador de selecionabilidade do bot√£o.
+     * @param fileName Nome do arquivo do √≠cone.
+     * @param _action Fun√ß√£o de a√ß√£o do bot√£o.
      */
   Button(float _x1, float _y1, float _x2, float _y2, const char *_label, Color _buttonColor, Color _textColor, bool _selectable, const char *fileName, Func _action)
       : x1(_x1), y1(_y1), x2(_x2), y2(_y2), buttonColor(_buttonColor), selectable(_selectable), action(_action) {
@@ -73,8 +73,8 @@ public:
   }
 
   /**
-     * Define o Ìcone centralizado no bot„o.
-     * @param bmp Ponteiro para o objeto Bmp contendo os dados do Ìcone.
+     * Define o √≠cone centralizado no bot√£o.
+     * @param bmp Ponteiro para o objeto Bmp contendo os dados do √≠cone.
      */
   void setIconCentralized(Bmp *bmp) {
       int imageX2 = x1 + bmp->getWidth();
@@ -91,7 +91,7 @@ public:
   }
 
   /**
-  * Renderiza o bot„o na tela.
+  * Renderiza o bot√£o na tela.
   */
   void render() {
       if(selectable && selected) renderFrame();
@@ -107,7 +107,7 @@ public:
   }
 
   /**
-  * Renderiza a moldura do bot„o quando selecionado.
+  * Renderiza a moldura do bot√£o quando selecionado.
   */
   void renderFrame() {
     CV::color(frameColor.r, frameColor.g, frameColor.b);
@@ -117,48 +117,48 @@ public:
   }
 
   /**
-  * Verifica se um ponto est· dentro da ·rea ocupada pelo bot„o.
+  * Verifica se um ponto est√° dentro da √°rea ocupada pelo bot√£o.
   * @param mx Coordenada x do ponto.
   * @param my Coordenada y do ponto.
-  * @return true se o ponto est· dentro da ·rea do bot„o, false caso contr·rio.
+  * @return true se o ponto est√° dentro da √°rea do bot√£o, false caso contr√°rio.
   */
   bool colidiu(int mx, int my) {
       return Math::isPointInsideRectangle(mx, my, x1, y1, x2, y2);
   }
 
   /**
-  * Executa a aÁ„o do bot„o quando clicado.
+  * Executa a a√ß√£o do bot√£o quando clicado.
   */
   void onClick(){
     action();
   }
 
   /**
-  * Define se o bot„o est· selecionado ou n„o.
-  * @param _selected Indicador de seleÁ„o do bot„o.
+  * Define se o bot√£o est√° selecionado ou n√£o.
+  * @param _selected Indicador de sele√ß√£o do bot√£o.
   */
   void setSelected(bool _selected) {
     selected = _selected;
   }
 
   /**
-  * Alterna o estado de seleÁ„o do bot„o.
+  * Alterna o estado de sele√ß√£o do bot√£o.
   */
   void toggleSelected() {
     selected = !selected;
   }
 
   /**
-  * ObtÈm a altura do bot„o.
-  * @return A altura do bot„o.
+  * Obt√©m a altura do bot√£o.
+  * @return A altura do bot√£o.
   */
   int getHeight() {
     return y2 - y1;
   }
 
   /**
-  * @brief ObtÈm a largura do bot„o.
-  * @return A largura do bot„o.
+  * @brief Obt√©m a largura do bot√£o.
+  * @return A largura do bot√£o.
   */
   int getWidth() {
     return x2 - x1;

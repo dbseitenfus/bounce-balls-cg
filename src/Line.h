@@ -1,6 +1,6 @@
 /**
  * @file Line.h
- * @brief Define a classe Line que representa uma linha colidÌvel no jogo.
+ * @brief Define a classe Line que representa uma linha colid√≠vel no jogo.
  */
 
 #ifndef LINE_H_INCLUDED
@@ -11,7 +11,7 @@
 
 /**
  * @class Line
- * @brief Representa uma linha colidÌvel no jogo.
+ * @brief Representa uma linha colid√≠vel no jogo.
  */
 class Line : public Collider {
 
@@ -33,7 +33,7 @@ public:
     }
 
     /**
-     * @brief Gera pontos intermedi·rios ao longo da linha para detecÁ„o de colis„o.
+     * @brief Gera pontos intermedi√°rios ao longo da linha para detec√ß√£o de colis√£o.
      */
     void generatePoints() {
         points.clear();
@@ -63,7 +63,7 @@ public:
     /**
      * @brief Verifica se uma bola colidiu com a linha.
      * @param ball A bola a ser verificada.
-     * @return Retorna true se houve colis„o, false caso contr·rio.
+     * @return Retorna true se houve colis√£o, false caso contr√°rio.
      */
     bool isCollided(Ball ball) override {
          for(int i=0; i<points.size(); i++) {
@@ -76,17 +76,17 @@ public:
     }
 
     /**
-     * @brief Verifica se a colis„o ocorreu em um dos cantos da linha.
-     * @return Retorna true se a colis„o foi em um canto, false caso contr·rio.
+     * @brief Verifica se a colis√£o ocorreu em um dos cantos da linha.
+     * @return Retorna true se a colis√£o foi em um canto, false caso contr√°rio.
      */
     bool isCollidedIntoACorner() override {
         return isPointACorner(points[lastCollisionPointIndex]);
     }
 
     /**
-     * @brief Verifica se um ponto È um dos cantos da linha.
+     * @brief Verifica se um ponto √© um dos cantos da linha.
      * @param point O ponto a ser verificado.
-     * @return Retorna true se o ponto È um canto, false caso contr·rio.
+     * @return Retorna true se o ponto √© um canto, false caso contr√°rio.
      */
     bool isPointACorner(Vector2 point) {
         return point == startPoint || point == finalPoint;
@@ -104,7 +104,7 @@ public:
     }
 
     /**
-     * @brief ObtÈm o vetor normal da linha.
+     * @brief Obt√©m o vetor normal da linha.
      * @return O vetor normal da linha.
      */
     Vector2 getNormal() override {
@@ -139,11 +139,11 @@ public:
 
 private:
     /**
-     * @brief Verifica se h· interseÁ„o entre um ponto e um cÌrculo (bola).
-     * @param circlePoint O ponto central do cÌrculo.
-     * @param radius O raio do cÌrculo.
+     * @brief Verifica se h√° interse√ß√£o entre um ponto e um c√≠rculo (bola).
+     * @param circlePoint O ponto central do c√≠rculo.
+     * @param radius O raio do c√≠rculo.
      * @param point O ponto a ser verificado.
-     * @return Retorna true se h· interseÁ„o, false caso contr·rio.
+     * @return Retorna true se h√° interse√ß√£o, false caso contr√°rio.
      */
     bool checkIntersection(Vector2 circlePoint, float radius, Vector2 point) {
         float dist = point.distance(circlePoint);

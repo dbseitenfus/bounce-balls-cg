@@ -1,8 +1,8 @@
 /**
  * @file Image.h
- * @brief DefiniÁ„o da classe Image para representar uma imagem.
+ * @brief Defini√ß√£o da classe Image para representar uma imagem.
  *
- * Este arquivo contÈm a definiÁ„o da classe Image, que representa uma imagem bitmap (BMP) e suas propriedades, como posiÁ„o, seleÁ„o, efeitos de visualizaÁ„o, entre outros.
+ * Este arquivo cont√©m a defini√ß√£o da classe Image, que representa uma imagem bitmap (BMP) e suas propriedades, como posi√ß√£o, sele√ß√£o, efeitos de visualiza√ß√£o, entre outros.
  */
 
 #ifndef IMAGE_H_INCLUDED
@@ -19,13 +19,13 @@ public:
     int frameWidth = 5;
     Bmp *bmp;
     float lightness;
-    bool transparency; /**<Se true, n„o exibe a cor branca. … uma definiÁ„o para exibiÁ„o dos Ìcones. Por padr„o, todos arquivos de Ìcone do projeto possuem fundo branco e s„o removidos na exibiÁ„o.*/
+    bool transparency; /**<Se true, n√£o exibe a cor branca. √â uma defini√ß√£o para exibi√ß√£o dos √≠cones. Por padr√£o, todos arquivos de √≠cone do projeto possuem fundo branco e s√£o removidos na exibi√ß√£o.*/
     bool flippedHorizontally;
     bool flippedVertically;
 
     bool rSelected, gSelected, bSelected, lSelected;
 
-    //Auxiliares de renderizaÁ„o. Foram declaradas globalmente para evitar c·lculos processamentos desnecess·rios dentro da render, melhorando performance
+    //Auxiliares de renderiza√ß√£o. Foram declaradas globalmente para evitar c√°lculos processamentos desnecess√°rios dentro da render, melhorando performance
     int column, row;
     int pixelPosition;
     float r,g,b;
@@ -37,10 +37,10 @@ public:
     int bytesPerRow;
 
     /**
-     * Construtor de cÛpia da classe Image.
-     * @param _image ReferÍncia para a imagem a ser copiada.
-     * @param _x PosiÁ„o x da nova imagem.
-     * @param _y PosiÁ„o y da nova imagem.
+     * Construtor de c√≥pia da classe Image.
+     * @param _image Refer√™ncia para a imagem a ser copiada.
+     * @param _x Posi√ß√£o x da nova imagem.
+     * @param _y Posi√ß√£o y da nova imagem.
      */
     Image(Image *_image, int _x, int _y) {
         x = _x;
@@ -64,8 +64,8 @@ public:
     /**
      * Construtor da classe Image.
      * @param _bmp Ponteiro para o objeto Bmp contendo os dados da imagem.
-     * @param _x PosiÁ„o x da imagem.
-     * @param _y PosiÁ„o y da imagem.
+     * @param _x Posi√ß√£o x da imagem.
+     * @param _y Posi√ß√£o y da imagem.
      */
     Image(Bmp *_bmp, int _x, int _y) {
         x = _x;
@@ -86,16 +86,16 @@ public:
     }
 
     /**
-     * Construtor da classe Image com par‚metros adicionais.
+     * Construtor da classe Image com par√¢metros adicionais.
      * @param _bmp Ponteiro para o objeto Bmp contendo os dados da imagem.
-     * @param _x PosiÁ„o x da imagem.
-     * @param _y PosiÁ„o y da imagem.
-     * @param _rSelected Indicador de seleÁ„o do canal de cor vermelha.
-     * @param _gSelected Indicador de seleÁ„o do canal de cor verde.
-     * @param _bSelected Indicador de seleÁ„o do canal de cor azul.
-     * @param _lSelected Indicador de seleÁ„o da luminosidade.
-     * @param _flippedHorizontally Indicador de reflex„o horizontal da imagem.
-     * @param _flippedVertically Indicador de reflex„o vertical da imagem.
+     * @param _x Posi√ß√£o x da imagem.
+     * @param _y Posi√ß√£o y da imagem.
+     * @param _rSelected Indicador de sele√ß√£o do canal de cor vermelha.
+     * @param _gSelected Indicador de sele√ß√£o do canal de cor verde.
+     * @param _bSelected Indicador de sele√ß√£o do canal de cor azul.
+     * @param _lSelected Indicador de sele√ß√£o da luminosidade.
+     * @param _flippedHorizontally Indicador de reflex√£o horizontal da imagem.
+     * @param _flippedVertically Indicador de reflex√£o vertical da imagem.
      */
     Image(Bmp *_bmp, int _x, int _y, bool _rSelected, bool _gSelected, bool _bSelected, bool _lSelected, bool _flippedHorizontally, bool _flippedVertically) : bmp(_bmp), x(_x), y(_y),
                                             rSelected(_rSelected), gSelected(_gSelected), bSelected(_bSelected), lSelected(_lSelected), flippedHorizontally(_flippedHorizontally), flippedVertically(_flippedVertically) {
@@ -119,7 +119,7 @@ public:
     }
 
     /**
-    * Inicializa as vari·veis auxiliares utilizadas para realizar a invers„o da imagem nos eixos horizontal e vertical.
+    * Inicializa as vari√°veis auxiliares utilizadas para realizar a invers√£o da imagem nos eixos horizontal e vertical.
     */
     void setupImageInversionVariables() {
         if(flippedHorizontally) {
@@ -177,19 +177,19 @@ public:
     }
 
     /**
-     * Verifica se a cor RGB È branca (ou prÛxima de branca).
+     * Verifica se a cor RGB √© branca (ou pr√≥xima de branca).
      * @param r Valor do canal vermelho (0 a 1).
      * @param g Valor do canal verde (0 a 1).
      * @param b Valor do canal azul (0 a 1).
-     * @return true se a cor È branca, false caso contr·rio.
+     * @return true se a cor √© branca, false caso contr√°rio.
      */
     bool isWhiteRgb(float r, float g, float b) {
         return r > 0.70 && b > 0.70 && b > 0.70;
     }
 
     /**
-     * Define a transparÍncia da imagem.
-     * @param enable true para ativar a transparÍncia, false para desativar.
+     * Define a transpar√™ncia da imagem.
+     * @param enable true para ativar a transpar√™ncia, false para desativar.
      */
     void setTransparency(bool enable) {
         transparency = enable;
@@ -204,7 +204,7 @@ public:
     }
 
     /**
-     * ObtÈm o valor da luminosidade atual.
+     * Obt√©m o valor da luminosidade atual.
      * @return O valor da luminosidade atual.
      */
     float getLightness() {
@@ -212,22 +212,22 @@ public:
     }
 
     /**
-     * ObtÈm a lumin‚ncia normalizada de uma cor RGB.
+     * Obt√©m a lumin√¢ncia normalizada de uma cor RGB.
      * @param r Valor do canal vermelho (0 a 255).
      * @param g Valor do canal verde (0 a 255).
      * @param b Valor do canal azul (0 a 255).
-     * @return O valor da lumin‚ncia normalizada (0 a 1).
+     * @return O valor da lumin√¢ncia normalizada (0 a 1).
      */
     static float getNormalizedLuminance(unsigned char r, unsigned char g, unsigned char b) {
         return (r/ 255.0)*0.229 + (g/ 255.0)*0.587 + (b/ 255.0*0.114);
     }
 
     /**
-     * ObtÈm a lumin‚ncia de uma cor RGB.
+     * Obt√©m a lumin√¢ncia de uma cor RGB.
      * @param r Valor do canal vermelho (0 a 1).
      * @param g Valor do canal verde (0 a 1).
      * @param b Valor do canal azul (0 a 1).
-     * @return O valor da lumin‚ncia.
+     * @return O valor da lumin√¢ncia.
      */
     static float getLuminance(float r, float g, float b) {
         return r*0.229 + g*0.587 + b*0.114;
@@ -244,19 +244,19 @@ public:
     }
 
     /**
-     * Verifica se o ponto (mx, my) est· dentro da ·rea ocupada pela imagem.
-     * @param mx PosiÁ„o x do ponto.
-     * @param my PosiÁ„o y do ponto.
-     * @return true se o ponto est· dentro da ·rea da imagem, false caso contr·rio.
+     * Verifica se o ponto (mx, my) est√° dentro da √°rea ocupada pela imagem.
+     * @param mx Posi√ß√£o x do ponto.
+     * @param my Posi√ß√£o y do ponto.
+     * @return true se o ponto est√° dentro da √°rea da imagem, false caso contr√°rio.
      */
     bool checkCollision(int mx, int my) {
       return mx >= x && mx <= (x + bmp->getWidth()) && my >= y && my <= (y + bmp->getHeight());
     }
 
      /**
-     * Define a posiÁ„o da imagem.
-     * @param _x Nova posiÁ„o x da imagem.
-     * @param _y Nova posiÁ„o y da imagem.
+     * Define a posi√ß√£o da imagem.
+     * @param _x Nova posi√ß√£o x da imagem.
+     * @param _y Nova posi√ß√£o y da imagem.
      */
     void setPosition(int _x, int _y) {
         x = _x;
@@ -264,22 +264,22 @@ public:
     }
 
     /**
-     * Define se a imagem est· selecionada ou n„o.
-     * @param _selected Indicador de seleÁ„o da imagem.
+     * Define se a imagem est√° selecionada ou n√£o.
+     * @param _selected Indicador de sele√ß√£o da imagem.
      */
     void setSelected(bool _selected) {
         selected = _selected;
     }
 
     /**
-     * Alterna o estado de seleÁ„o da imagem.
+     * Alterna o estado de sele√ß√£o da imagem.
      */
     void toggleSelected() {
         selected = !selected;
     }
 
     /**
-     * ObtÈm o objeto Bmp associado ‡ imagem.
+     * Obt√©m o objeto Bmp associado √† imagem.
      * @return Ponteiro para o objeto Bmp.
      */
     Bmp* getBmp() {
@@ -287,15 +287,15 @@ public:
     }
 
     /**
-     * Verifica se a imagem est· selecionada.
-     * @return true se a imagem est· selecionada, false caso contr·rio.
+     * Verifica se a imagem est√° selecionada.
+     * @return true se a imagem est√° selecionada, false caso contr√°rio.
      */
     bool isSelected() {
         return selected;
     }
 
     /**
-     * ObtÈm a largura da imagem.
+     * Obt√©m a largura da imagem.
      * @return A largura da imagem.
      */
     int getWidth() {
@@ -303,7 +303,7 @@ public:
     }
 
     /**
-     * ObtÈm a altura da imagem.
+     * Obt√©m a altura da imagem.
      * @return A altura da imagem.
      */
     int getHeight() {

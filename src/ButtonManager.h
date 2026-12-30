@@ -1,8 +1,8 @@
 /**
  * @file ButtonManager.h
- * @brief DefiniÁ„o da classe ButtonManager para gerenciamento de botıes.
+ * @brief Defini√ß√£o da classe ButtonManager para gerenciamento de bot√µes.
  *
- * Este arquivo contÈm a definiÁ„o da classe ButtonManager, respons·vel por gerenciar uma coleÁ„o de botıes e as interaÁıes com eles, como adiÁ„o, renderizaÁ„o e tratamento de eventos de mouse.
+ * Este arquivo cont√©m a defini√ß√£o da classe ButtonManager, respons√°vel por gerenciar uma cole√ß√£o de bot√µes e as intera√ß√µes com eles, como adi√ß√£o, renderiza√ß√£o e tratamento de eventos de mouse.
  */
 
 #ifndef BUTTONMANAGER_H_INCLUDED
@@ -16,7 +16,7 @@
 #define NO_BUTTON_SELECTED -1
 
 /**
- * Classe para gerenciamento de botıes.
+ * Classe para gerenciamento de bot√µes.
  */
 class ButtonManager {
 
@@ -43,40 +43,40 @@ public:
     }
 
     /**
-     * Adiciona um bot„o ao gerenciador.
-     * @param x Coordenada x do canto superior esquerdo do bot„o.
-     * @param y Coordenada y do canto superior esquerdo do bot„o.
-     * @param larg Largura do bot„o.
-     * @param alt Altura do bot„o.
-     * @param text Texto do bot„o.
-     * @param buttonColor Cor do bot„o.
-     * @param textColor Cor do texto do bot„o.
-     * @param selectable Indica se o bot„o pode ser selecionado.
-     * @param _action FunÁ„o de aÁ„o associada ao bot„o.
+     * Adiciona um bot√£o ao gerenciador.
+     * @param x Coordenada x do canto superior esquerdo do bot√£o.
+     * @param y Coordenada y do canto superior esquerdo do bot√£o.
+     * @param larg Largura do bot√£o.
+     * @param alt Altura do bot√£o.
+     * @param text Texto do bot√£o.
+     * @param buttonColor Cor do bot√£o.
+     * @param textColor Cor do texto do bot√£o.
+     * @param selectable Indica se o bot√£o pode ser selecionado.
+     * @param _action Fun√ß√£o de a√ß√£o associada ao bot√£o.
      */
     void addButton(int x1, int y1, int x2, int y2, char* text, Color buttonColor, Color textColor, bool selectable, Func _action) {
         buttons.push_back(new Button(x1, y1, x2, y2, text, buttonColor, textColor, selectable, _action));
     }
 
     /**
-     * Adiciona um bot„o com Ìcone ao gerenciador.
-     * @param x Coordenada x do canto superior esquerdo do bot„o.
-     * @param y Coordenada y do canto superior esquerdo do bot„o.
-     * @param larg Largura do bot„o.
-     * @param alt Altura do bot„o.
-     * @param text Texto do bot„o.
-     * @param buttonColor Cor do bot„o.
-     * @param textColor Cor do texto do bot„o.
-     * @param selectable Indica se o bot„o pode ser selecionado.
-     * @param fileName Nome do arquivo de Ìcone do bot„o.
-     * @param _action FunÁ„o de aÁ„o associada ao bot„o.
+     * Adiciona um bot√£o com √≠cone ao gerenciador.
+     * @param x Coordenada x do canto superior esquerdo do bot√£o.
+     * @param y Coordenada y do canto superior esquerdo do bot√£o.
+     * @param larg Largura do bot√£o.
+     * @param alt Altura do bot√£o.
+     * @param text Texto do bot√£o.
+     * @param buttonColor Cor do bot√£o.
+     * @param textColor Cor do texto do bot√£o.
+     * @param selectable Indica se o bot√£o pode ser selecionado.
+     * @param fileName Nome do arquivo de √≠cone do bot√£o.
+     * @param _action Fun√ß√£o de a√ß√£o associada ao bot√£o.
      */
     void addButton(int x1, int y1, int x2, int y2, char* text, Color buttonColor, Color textColor, bool selectable, const char *fileName, Func _action) {
         buttons.push_back(new Button(x1, y1, x2, y2, text, buttonColor, textColor, selectable, fileName, _action));
     }
 
     /**
-     * Renderiza todos os botıes.
+     * Renderiza todos os bot√µes.
      */
     void render() {
         for(int i=0; i<buttons.size(); i++) {
@@ -102,34 +102,34 @@ public:
     }
 
     /**
-     * Alterna a seleÁ„o do bot„o.
-     * @param index Õndice do bot„o.
+     * Alterna a sele√ß√£o do bot√£o.
+     * @param index √çndice do bot√£o.
      */
     void toggleSelectButton(int index) {
         buttons[index]->toggleSelected();
     }
 
     /**
-     * Define o estado de seleÁ„o de um bot„o.
-     * @param index Õndice do bot„o.
-     * @param selected True para selecionar o bot„o, False para deselecion·-lo.
+     * Define o estado de sele√ß√£o de um bot√£o.
+     * @param index √çndice do bot√£o.
+     * @param selected True para selecionar o bot√£o, False para deselecion√°-lo.
      */
     void setSelectButton(int index, bool selected) {
         buttons[index]->setSelected(selected);
     }
 
     /**
-     * ObtÈm o ˙ltimo bot„o adicionado.
-     * @return Ponteiro para o ˙ltimo bot„o adicionado.
+     * Obt√©m o √∫ltimo bot√£o adicionado.
+     * @return Ponteiro para o √∫ltimo bot√£o adicionado.
      */
     Button* getLastButton() {
         return buttons[buttons.size()-1];
     }
 
     /**
-     * ObtÈm um bot„o pelo seu Ìndice.
-     * @param index Õndice do bot„o.
-     * @return Ponteiro para o bot„o correspondente ao Ìndice.
+     * Obt√©m um bot√£o pelo seu √≠ndice.
+     * @param index √çndice do bot√£o.
+     * @return Ponteiro para o bot√£o correspondente ao √≠ndice.
      */
      Button* getButton(int index) {
         if(index >= buttons.size()) return nullptr;

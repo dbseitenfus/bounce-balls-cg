@@ -1,7 +1,7 @@
 /**
  * @file Color.h
- * @brief Define a classe Color, que abstrai a definiÁ„o de cores RGB. Isso abstrai complexidade do restante do cÛdigo, melhora a refatoraÁ„o do projeto e legibilidade do cÛdigo.
- * … muito mais f·cil identificar uma cor por nome, do que por inteiros.
+ * @brief Define a classe Color, que abstrai a defini√ß√£o de cores RGB. Isso abstrai complexidade do restante do c√≥digo, melhora a refatora√ß√£o do projeto e legibilidade do c√≥digo.
+ * √â muito mais f√°cil identificar uma cor por nome, do que por inteiros.
  */
 
 #ifndef COLOR_H_INCLUDED
